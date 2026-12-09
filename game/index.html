@@ -2272,7 +2272,7 @@ function engineShelf14() {
   twigs([6.8, 1.95, 3.9], [1, 0.25, 0], 0.8, 0.014, 2, 1453, { col: [0.34, 0.31, 0.28], zmin: 3.8 }); DRY = false;
   { const ks = seed; seed = 4621; chestnutY28(); seed = ks; }
   DRY = true; candleChand(6.42, 1.28, 4.12, 0.2, 2.48, 0.9); DRY = false;
-  DRY = true; crystalChand(7.05, 2.12, 3.98, 0.5, 2.48, { dense: 1.2 }); DRY = false; { const ks = seed; seed = 1977; sacChand18(7.05, 2.1, 3.98, 0.55, 2.48, {}); seed = ks; }
+  DRY = true; crystalChand(7.05, 2.12, 3.98, 0.5, 2.48, { dense: 1.2 }); DRY = false; DRY = true; { const ks = seed; seed = 1977; sacChand18(7.05, 2.1, 3.98, 0.55, 2.48, {}); seed = ks; } DRY = false;
 }
 function folTextures() {
   const P = {};
@@ -3365,7 +3365,7 @@ function dollInside16(F, CE) {
     blob('white', xb - 0.27, ty2 + 0.02 + 0.2 * 0.78, zb - 0.12, 0.015, 0.03, 0.06, [0.45, 0.65, 0.85], { pass: 'o', jit: 0.15, seg: 6, rings: 3 });
   }
   DRY = true; crystalChand(9.32, 2.06, 3.48, 0.42, CE, {}); DRY = false; { const ks2 = seed; seed = 1979; sacChand18(9.32, 2.0, 3.48, 0.5, CE, {}); seed = ks2; }
-  DRY = true; crystalChand(10.12, 2.02, 3.62, 0.5, CE, {}); DRY = false; { const ks2 = seed; seed = 1981; drumChand18(10.12, 2.04, 3.62, 0.6, CE, { rows: 4 }); seed = ks2; }
+  DRY = true; crystalChand(10.12, 2.02, 3.62, 0.5, CE, {}); DRY = false; DRY = true; { const ks2 = seed; seed = 1981; drumChand18(10.12, 2.04, 3.62, 0.6, CE, { rows: 4 }); seed = ks2; } DRY = false;
   { const x = 10.2, z = DRZ0 + 0.06, y = F + 1.62, s = [x, y, z]; lathe('metal', x, z - 0.0, [[0.02, y - 0.05], [0.03, y], [0.02, y + 0.05]], 6, BRASS); const c = [x, y - 0.02, z + 0.1];
     shadeLamp('bell', c[0], c[1] + 0.06, c[2], c[1] + 0.06, 'white', { light: 0.9, s: 0.5 }); for (let i = 0; i < 9; i++) drop(c[0] + Math.sin(i * 2.4) * 0.04, c[1] - 0.04 - (i % 3) * 0.025, c[2] + Math.cos(i * 2.4) * 0.04, 0.012); tube('white', [s, c], [0.006, 0.006], 3, BRASS, { raw: true }); }
   lamp(9.55, 1.75, 3.35, [0.95, 0.82, 0.6], 1.45); lamp(10.05, 1.3, 3.3, [0.9, 0.76, 0.55], 1.15);
@@ -3966,7 +3966,7 @@ function prismChand18(x, y, z, s, ceil, o = {}) {
 function studioChands18(C) {
   tentChand18(6.95, 1.92, 1.85, 0.8, C, { light: 2.4 });
   frillBell18(7.75, 2.02, 2.75, 1.0, C, { light: 1.2 });
-  tentChand18(7.75, 1.95, 4.35, 1.0, C, { light: 3.0, n: 16 });
+  DRY = true; tentChand18(7.75, 1.95, 4.35, 1.0, C, { light: 3.0, n: 16 }); DRY = false;
   drumChand18(9.65, 1.98, 4.2, 0.75, C, { light: 2.2, rows: 3 });
   frillBell18(10.0, 2.02, 3.75, 1.0, C, { frost: true, light: 1.0 });
   sacChand18(8.32, 2.18, 5.23, 0.85, C, { light: 3.2 });
@@ -8036,6 +8036,89 @@ function mullionIvy38() {
     ivyRun38([p, [p[0] + sg * 0.05, p[1] - 0.05, p[2] + 0.012], [p[0] + sg * 0.09, p[1] - 0.12, p[2] + 0.02]], N, { step: 0.04, wander: 0.004, dens: () => 0.85, size: () => 0.7, pair: 0, r0: 0.0022, r1: 0.0016, kc: 0.95 }); }
   seed = ks;
 }
+function bead39(x, y, z, r, k = 0.9, g = 0.1) { lathe('white', x, z, [[0.001, y - r * 1.7], [r, y], [0.001, y + r * 0.8]], 4, [0.95 * k, 0.93 * k, 0.88 * k], { pass: 'u', rot: rnd() * 2 }); if (rnd() < g) glow(x, y, z, r * 3, [0.5, 0.5, 0.46], rnd() * 0.5); }
+function beads39(a, b, n, r, sag = 0, k = 0.9) { for (let i = 0; i <= n; i++) { const t = i / n; bead39(lerp(a[0], b[0], t), lerp(a[1], b[1], t) - Math.sin(PI * t) * sag, lerp(a[2], b[2], t), r, k); } }
+function core39(x, y, z, s, light, sp, hk = 1, lx = 0) { glow(x, y, z, 0.26 * s, [0.3 * hk, 0.24 * hk, 0.15 * hk]); glow(x, y, z, 0.07 * s, [1, 0.9, 0.7]); if (light) lamp(x + lx, y - 0.04 * s, z, [0.95, 0.8, 0.58], light, sp ?? SP); }
+function basketChand39(x, y, z, s, ceil, o = {}) {
+  const R = 0.1 * s, P = (r, a, yy) => [x + Math.cos(a) * r, yy, z + Math.sin(a) * r], top = y + 0.06 * s, br = 0.0062 * s;
+  hangCord(x, top + 0.012 * s, z, ceil, [0.22, 0.18, 0.11]);
+  lathe('metal', x, z, [[0.006 * s, top - 0.025 * s], [0.02 * s, top - 0.012 * s], [0.016 * s, top], [0.007 * s, top + 0.012 * s]], 8, BRASS);
+  { const ring = []; for (let i = 0; i <= 24; i++) ring.push(P(R, i / 24 * TAU, y)); tube('metal', ring, ring.map(() => 0.0035 * s), 4, BRASS, { raw: true }); }
+  const N = 10;
+  for (let i = 0; i < N; i++) { const a = i / N * TAU, a1 = (i + 1) / N * TAU;
+    beads39(P(0.016 * s, a, top - 0.018 * s), P(R * 0.95, a, y + 0.008 * s), 3, br);
+    beads39(P(R, a, y - 0.004 * s), P(R, a1, y - 0.004 * s), 3, br, 0.016 * s);
+    bead39(...P(R, a, y - 0.012 * s), br * 1.3, 1); }
+  const M = 12;
+  for (let i = 0; i < M; i++) { const a = (i + 0.5) / M * TAU;
+    for (let k = 1; k <= 6; k++) { const t = k / 6.6, r = R * 0.96 * Math.cos(t * PI / 2), yy = y - 0.016 * s - t * 0.13 * s; bead39(...P(r, a, yy), br * (1 - 0.06 * k), 0.92); } }
+  bead39(x, y - 0.15 * s, z, 0.01 * s, 1); prism18(x, y - 0.155 * s, z, 0.03 * s, 0.006 * s);
+  core39(x, y - 0.055 * s, z, s, o.light, o.sp, o.hk, o.lx);
+}
+function tierChand39(x, y, z, s, ceil, o = {}) {
+  const P = (r, a, yy) => [x + Math.cos(a) * r, yy, z + Math.sin(a) * r], top = y + 0.05 * s, br = 0.0062 * s;
+  hangCord(x, top + 0.012 * s, z, ceil, [0.22, 0.18, 0.11]);
+  lathe('metal', x, z, [[0.008 * s, y - 0.16 * s], [0.014 * s, y - 0.06 * s], [0.022 * s, y], [0.015 * s, top], [0.008 * s, top + 0.012 * s]], 8, BRASS);
+  const T = [[0.085, 0, 2], [0.135, -0.06, 3], [0.18, -0.12, 3]];
+  for (const [rr2, dy, m] of T) { const r = rr2 * s, yy = y + dy * s, ring = [];
+    for (let i = 0; i <= 28; i++) ring.push(P(r, i / 28 * TAU, yy)); tube('metal', ring, ring.map(() => 0.0035 * s), 4, BRASS, { raw: true });
+    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.3; tube('metal', [P(0.016 * s, a, yy + 0.03 * s), P(r, a, yy)], [0.0025 * s, 0.0025 * s], 3, BRASS, { raw: true }); }
+    const n = Math.round(r * TAU / (0.036 * s)); for (let i = 0; i < n; i++) { const a = i / n * TAU + dy * 3, len = m + ((i % 2) ? 0 : 1);
+      for (let k = 0; k < len; k++) bead39(...P(r * (1 - 0.015 * k), a, yy - 0.01 * s - k * 0.019 * s), br, 0.9);
+      if (i % 2 === 0) prism18(...P(r * 0.98, a, yy - 0.012 * s - len * 0.019 * s), 0.04 * s, 0.0055 * s); } }
+  for (let i = 0; i < 7; i++) { const a = i * 2.4, r = 0.02 * s * (i % 3); bead39(...P(r, a, y - 0.18 * s - (i % 3) * 0.012 * s), 0.009 * s, 0.95); }
+  prism18(x, y - 0.205 * s, z, 0.05 * s, 0.007 * s);
+  core39(x, y - 0.075 * s, z, s * 1.1, o.light, o.sp, o.hk, o.lx);
+}
+function creamShade39(x, y, z, s, ceil, light) {
+  const h = 0.13 * s, rb = 0.105 * s, rt = 0.072 * s;
+  hangCord(x, y + h / 2 + 0.03 * s, z, ceil, [0.2, 0.17, 0.12]);
+  lathe('metal', x, z, [[0.006 * s, y + h / 2], [0.012 * s, y + h / 2 + 0.012 * s], [0.006 * s, y + h / 2 + 0.03 * s]], 6, BRASS);
+  lathe('frost', x, z, [[rb, y - h / 2], [rb * 0.985, y - h / 2 + 0.012 * s], [rt * 1.03, y + h / 2 - 0.01 * s], [rt, y + h / 2], [0.012 * s, y + h / 2 + 0.004 * s]], 14, [0.95, 0.84, 0.62], { pass: 'u' });
+  glow(x, y - h * 0.4, z, 0.06 * s, [0.8, 0.68, 0.48]); glow(x, y, z, 0.2 * s, [0.13, 0.1, 0.06]);
+  if (light) lamp(x, y - h * 0.3, z, [1.0, 0.86, 0.62], light);
+}
+function glassLantern39(x, y, z, s, ceil, light) {
+  const h = 0.2 * s, w = 0.075 * s, C = [[-w, -w], [w, -w], [w, w], [-w, w]];
+  hangCord(x, y + h + 0.06 * s, z, ceil, [0.24, 0.19, 0.11]);
+  for (let k = 0; k < 4; k++) { const [ax, az] = C[k], [bx, bz] = C[(k + 1) % 4];
+    face17('frost', [[x + ax, y, z + az], [x + bx, y, z + bz], [x + bx, y + h, z + bz], [x + ax, y + h, z + az]], v3n([bz - az, 0, -(bx - ax)]), [0.8, 0.6, 0.36], [[0, 0], [1, 0], [1, 1], [0, 1]], 'u');
+    tube('metal', [[x + ax, y - 0.01 * s, z + az], [x + ax, y + h, z + az]], [0.004 * s, 0.004 * s], 3, BRASS, { raw: true });
+    for (const t of [1 / 3, 2 / 3]) tube('metal', [[x + lerp(ax, bx, t) * 1.01, y, z + lerp(az, bz, t) * 1.01], [x + lerp(ax, bx, t) * 1.01, y + h, z + lerp(az, bz, t) * 1.01]], [0.0018 * s, 0.0018 * s], 3, BRASS, { raw: true });
+    tube('metal', [[x + ax * 1.01, y + h / 2, z + az * 1.01], [x + bx * 1.01, y + h / 2, z + bz * 1.01]], [0.0018 * s, 0.0018 * s], 3, BRASS, { raw: true }); }
+  for (const yy of [y, y + h]) { const ring = C.concat([C[0]]).map(([ax, az]) => [x + ax * 1.02, yy, z + az * 1.02]); tube('metal', ring, ring.map(() => 0.005 * s), 3, BRASS, { raw: true }); }
+  lathe('metal', x, z, [[w * 1.15, y + h], [w * 0.75, y + h + 0.03 * s], [0.012 * s, y + h + 0.05 * s], [0.016 * s, y + h + 0.058 * s], [0.004 * s, y + h + 0.065 * s]], 8, BRASS);
+  lathe('metal', x, z, [[0.004 * s, y - 0.05 * s], [0.014 * s, y - 0.03 * s], [w * 0.8, y - 0.006 * s], [w * 1.05, y]], 8, BRASS);
+  glow(x, y + h * 0.45, z, 0.05 * s, [0.9, 0.7, 0.45]); glow(x, y + h * 0.5, z, 0.18 * s, [0.12, 0.09, 0.05]);
+  if (light) lamp(x, y + h * 0.5, z, [1.0, 0.78, 0.5], light);
+}
+function dollLights39(F, CE) {
+  const ks = seed; mix19(9201);
+  tierChand39(10.27, 1.62, 3.72, 1.0, CE, { light: 1.2, hk: 0.4, lx: -0.32 });
+  basketChand39(10.17, 1.74, 3.5, 1.1, CE, { light: 0.9, hk: 0.4, lx: -0.25 });
+  basketChand39(9.96, 1.57, 3.8, 0.75, CE, { hk: 0.4 });
+  creamShade39(10.31, 1.38, 3.86, 1.0, CE, 0);
+  glassLantern39(10.36, 1.12, 3.5, 1.0, CE, 0);
+  seed = ks;
+}
+function ladder39(F) {
+  const ks = seed; mix19(9301);
+  const X0 = 7.6, ZC = 3.6, HW = 0.205, H = 2.24, NS = 8, WD = [0.34, 0.24, 0.16], SL = [0.44, 0.32, 0.21];
+  const xb = t => X0 + lerp(0.062, 0.027, t), xf = t => X0 + lerp(0.47, 0.15, t);
+  const rail = (A, B, side) => timber32('wband22', A, B, side, 0.034, 0.026, () => { const k = rr(0.92, 1.05); return [WD[0] * k, WD[1] * k, WD[2] * k]; },
+    { u0: rr(0, 5), ut: 1.6, band: 0, wear: 0.003, chips: 5, chipD: 0.5, gouges: 2, cracks: 1, crackL: 0.2, bow: 0.002, bowV: [1, 0, 0], step: 0.04 });
+  for (const sz of [-1, 1]) { const z = ZC + sz * HW;
+    rail([xb(0), F, z], [xb(1), F + H, z], [0, 0, 1]); rail([xf(0), F, z], [xf(1), F + H, z], [0, 0, 1]); }
+  const ys = []; for (let k = 0; k < NS; k++) ys.push(F + 0.2 + k * 0.274);
+  for (const y of ys) { const t = (y - F) / H, a = xb(t) + 0.016, b = xf(t) - 0.016, gap = 0.014, w = (b - a - 3 * gap) / 4, k = rr(0.9, 1.06), C = [SL[0] * k, SL[1] * k, SL[2] * k];
+    for (const sz of [-1, 1]) { const z = ZC + sz * (HW - 0.024); box('dwood', a, y - 0.04, Math.min(z, z - sz * 0.018), b, y - 0.016, Math.max(z, z - sz * 0.018), [WD[0] * 0.95, WD[1] * 0.95, WD[2] * 0.95], 0.4); }
+    for (let i = 0; i < 4; i++) { const s0 = a + i * (w + gap), dz = rr(-0.004, 0.004); box('dwood', s0, y - 0.016, ZC - HW - 0.012 + dz, s0 + w, y, ZC + HW + 0.012 + dz, C, 0.4); } }
+  const y6 = ys[NS - 2] - 0.03, y7 = ys[NS - 1] - 0.03, t6 = (y6 - F) / H, t7 = (y7 - F) / H;
+  for (const sz of [-1, 1]) { const z = ZC + sz * (HW + 0.02);
+    for (const [p, q] of [[[xb(t6) + 0.01, y6, z], [xf(t7) - 0.01, y7, z]], [[xf(t6) - 0.01, y6, z], [xb(t7) + 0.01, y7, z]]])
+      timber32('wband22', p, q, [0, 0, 1], 0.018, 0.012, () => WD, { u0: rr(0, 5), ut: 1.6, band: 0, wear: 0.002, chips: 1, gouges: 0, cracks: 0, step: 0.04 }); }
+  seed = ks;
+}
 function buildWorld() {
   seed = 101; OCC = [];
   SP = SPC.out;
@@ -8594,7 +8677,8 @@ function buildStudio() {
     GHB[6] = { dep: 2, ax: 2, v: DRZ1, s: -1, inRoom: true }; GHOST = 6; southFace16(F, CEIL);
     GHB[4] = { dep: 1, ax: 2, v: 2.0, s: -1 }; GHOST = 4; dresser15(F, CEIL);
     GHB[9] = { dep: 1, ax: 2, v: TZ1, s: -1 }; GHOST = 0; recess16(F, CEIL); dollInside16(F, CEIL);
-    etagere15(F); seed = ks; }
+    DRY = true; etagere15(F); DRY = false; seed = ks; }
+  ladder39(F); dollLights39(F, CEIL);
   DRY = true; GHB[7] = { dep: 'p1', ax: 0, v: 10.5, s: 1 }; GHOST = 7; caseClock(10.27, 2.26, -PI / 2, F, 1.95); GHOST = 0; DRY = false;
   DRY = true; wallQ('fret', 10.49, 3.5, 10.49, 7.15, 0.5, CEIL - 0.1, 0.62, [0.95, 0.82, 0.7], { cell: 0.4 });
   frame(10.47, 1.62, 5.55, 0.24, 0.34, -PI / 2, 'silh', { fc: [0.18, 0.13, 0.08], fw: 0.025 }); frame(10.47, 1.66, 6.4, 0.24, 0.34, -PI / 2, 'silh', { fc: [0.18, 0.13, 0.08], fw: 0.025 });
@@ -8631,8 +8715,8 @@ function buildStudio() {
   lathe('dwood', 9.25, 7.45, [[0.18, F], [0.04, 0.14], [0.03, 0.9]], 7, DW); shadeLamp('bell', 9.25, 0.9, 7.45, 0.9, 'amber', { light: 1.8 }); DRY = false;
   { const ks = seed; seed = 2401; tiles19(F); seed = 2403; cornerSE19(F); seed = ks; }
   cbox('panel', 10.12, 7.51, F, CEIL, 0.76, 0.62, 0.03, 0, [0.55, 0.45, 0.38]); solid(9.73, 7.2, 10.5, 7.82); sconce(9.73, 1.6, 7.45, -PI / 2, 2);
-  teddy(8.3, 1.5, 6.85, 2.9, 0.55, 3); tube('white', [[8.3, 1.85, 6.85], [8.3, CEIL, 6.85]], [0.004, 0.004], 3, [0.4, 0.35, 0.3]);
-  teddy(8.95, 1.6, 6.95, 3.2, 0.5, 1); tube('white', [[8.95, 1.95, 6.95], [8.95, CEIL, 6.95]], [0.004, 0.004], 3, [0.4, 0.35, 0.3]);
+  teddy(8.3, 2.23, 6.85, 2.9, 0.55, 3); tube('white', [[8.3, 2.23 + 0.34 * 0.55, 6.85], [8.3, CEIL, 6.85]], [0.004, 0.004], 3, [0.4, 0.35, 0.3]);
+  teddy(8.95, 2.335, 6.95, 3.2, 0.5, 1); tube('white', [[8.95, 2.335 + 0.34 * 0.5, 6.95], [8.95, CEIL, 6.95]], [0.004, 0.004], 3, [0.4, 0.35, 0.3]);
   DRY = true; crystalChand(6.95, 1.9, 1.85, 0.8, CEIL, { light: 2.4 }); DRY = false; shadeLamp('tulip', 6.5, 1.95, 2.65, CEIL, 'opal'); DRY = true; shadeLamp('bell', 7.75, 2.02, 2.75, CEIL, 'white'); DRY = false; shadeLamp('tulip', 6.45, 1.85, 1.45, CEIL, 'amber', { light: 1.6 });
   cageChand(8.22, 1.85, 3.12, CEIL, 0.9, { light: 2.0 });
   DRY = true; crystalChand(7.75, 1.95, 4.35, 1.0, CEIL, { light: 3.0 }); DRY = false; DRY = true; shadeLamp('egg', 8.75, 1.9, 4.95, CEIL, 'white', { light: 1.8 }); DRY = false; shadeLamp('tulip', 6.7, 1.92, 4.0, CEIL, 'opal'); DRY = true; crystalChand(9.65, 1.95, 4.2, 0.7, CEIL, { light: 2.2 }); DRY = false; DRY = true; shadeLamp('bell', 10.0, 2.02, 3.75, CEIL, 'pale'); DRY = false;
@@ -8640,6 +8724,7 @@ function buildStudio() {
   DRY = true; crystalChand(9.0, 2.0, 7.3, 0.7, CEIL); DRY = false; shadeLamp('egg', 7.05, 2.1, 7.35, CEIL, 'opal'); DRY = true; shadeLamp('cone', 10.05, 2.0, 6.55, CEIL, 'white', { light: 1.6 }); DRY = false; shadeLamp('tulip', 8.3, 2.05, 3.9, CEIL, 'rose', { s: 0.8 });
   DRY = true; shadeLamp('tulip', 10.1, 2.05, 5.75, CEIL, 'amber', { s: 0.8 }); DRY = false; DRY = true; crystalChand(6.45, 2.05, 6.95, 0.6, CEIL); DRY = false;
   { const ks = seed; seed = 1971; studioChands18(CEIL); seed = ks; }
+  { const ks = seed; mix19(9101); basketChand39(7.17, 2.17, 3.88, 1.0, 2.48, { light: 2.0 }); seed = ks; }
   DRY = true; sconce(10.49, 1.6, 6.0, -PI / 2, 2); DRY = false;
   cageChand(8.62, 1.82, 3.9, CEIL, 0.85, { light: 1.8 }); shadeLamp('tulip', 9.05, 2.02, 3.95, CEIL, 'amber', { s: 0.8 });
   branches();
@@ -9273,21 +9358,19 @@ async function start() {
   const EYE = { cat: { up: 0.25, fwd: 0.07, pitch: 0.06, fov: 84 }, fairy: { up: 1.5, fwd: -0.08, pitch: -0.14, fov: 72 } };
   const EL0 = 0.147, EL1 = 1.396;
   const rigOf = (zn, L) => zn;
-  const camBase = (zn, L) => {
-    const ov = zn === 'studio' && !eLock ? clamp((4.3 - L.z) / 1.4, 0, 1) : 0;
-    return { px: L.x, pz: L.z, e0: ov, y0: 0.42, y1: 0.55, look: 1.6, D0: 6.4, fov: 58, yaw0: 0 };
-  };
+  const camBase = (zn, L) => ({ px: L.x, pz: L.z, e0: 0, y0: 0.42, y1: 0.55, look: 1.6, D0: 6.4, fov: 58, yaw0: 0 });
   const eAutoNow = () => camBase(zone, chars[leader]).e0;
-  const eMin = () => zone === 'road' ? -1 : 0;
+  const negOK = zn => zn === 'road' || zn === 'garden';
+  const eMin = () => negOK(zone) ? -1 : 0;
   const camGoal = (zn, L) => {
     if (eye !== 'god') { const E = EYE[eye], yv = (fpYaw ?? L.yaw) + fpLook, fx = Math.sin(yv), fz = Math.cos(yv), up = eye === 'fairy' ? fpH : E.up, hk = clamp((up - 1.6) / 12.4, 0, 1), pt = clamp(E.pitch + fpPitch - (eye === 'fairy' ? 0.9 * hk * hk * (3 - 2 * hk) : 0), -1.55, 1.0);
       const p = [L.x + fx * E.fwd, (L.y || 0) + up, L.z + fz * E.fwd], t = [p[0] + fx * Math.cos(pt) * 4, p[1] + Math.sin(pt) * 4, p[2] + fz * Math.cos(pt) * 4];
       return { p, t, fov: clamp(E.fov * zoomK, 30, 100), e: 0, fp: true }; }
-    const B = camBase(zn, L), eR = clamp(B.e0 + eOff, zn === 'road' ? -1 : 0, 1), yaw = B.yaw0 + yawOff, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    const B = camBase(zn, L), eR = clamp(B.e0 + eOff, negOK(zn) ? -1 : 0, 1), yaw = B.yaw0 + yawOff, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     if (eR < 0) {
-      const u = -eR, us = u * u * (3 - 2 * u), phi = lerp(EL0, -0.06, us), D = lerp(B.D0, 3.4, us), py = (L.y || 0) + B.y1;
+      const gd = zn === 'garden', u = -eR, us = u * u * (3 - 2 * u), phi = lerp(EL0, gd ? 0.05 : -0.06, us), D = lerp(B.D0, gd ? 2.8 : 3.4, us), py = (L.y || 0) + B.y1;
       const A = [B.px + fx * B.look, py, B.pz + fz * B.look];
-      const p = [A[0] - fx * D * Math.cos(phi), Math.max(A[1] + D * Math.sin(phi), (L.y || 0) + 0.2), A[2] - fz * D * Math.cos(phi)];
+      const p = [A[0] - fx * D * Math.cos(phi), Math.max(A[1] + D * Math.sin(phi), (L.y || 0) + (gd ? 0.8 : 0.2)), A[2] - fz * D * Math.cos(phi)];
       const pitch = lerp(-EL0, 1.2, us), h = Math.cos(pitch), t = [p[0] + fx * h * 8, p[1] + Math.sin(pitch) * 8, p[2] + fz * h * 8];
       return { p, t, fov: clamp(B.fov * zoomK, 26, 90), e: 0 };
     }
@@ -9467,7 +9550,7 @@ async function start() {
     const nz = zoneOf(L.x, L.z);
     if (nz !== zone && !fadePhase) {
       const cut = (zone === 'garden' && nz === 'entrance') || (zone === 'entrance' && nz === 'garden') || zone === 'studio' || nz === 'studio';
-      { const eNow = clamp(camBase(zone, L).e0 + eOff, 0, 1); eLock = false; eOff = eNow - camBase(nz, L).e0; }
+      { const eNow = clamp(camBase(zone, L).e0 + eOff, negOK(zone) && negOK(nz) ? -1 : 0, 1); eLock = false; eOff = eNow - camBase(nz, L).e0; }
       zone = nz; showLoc(zone);
     }
     rig = rigOf(zone, L);
