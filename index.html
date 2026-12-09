@@ -47,6 +47,40 @@ footer p{margin:0}
 #stage img,#stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .side{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:6px;background:rgba(14,13,12,.5);color:#fff;font-size:28px;line-height:1;padding:0;cursor:pointer}
 #prev{left:8px}#next{right:8px}
+/* portal: a tile that leads elsewhere (not a photo). Light turning in a swirl: two pictures in portal/ turn at different speeds
+   over a dark ground, with a breathing white core. Only transform and opacity move, and only while the tile is on the screen */
+.tile.portal{cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible;background:none}
+.pt-c{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.tile.portal .pt-l,.pv .pt-l{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);max-width:none;margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);object-fit:fill;transition:none;mix-blend-mode:screen;will-change:transform;animation:pt-spin var(--t1) linear infinite paused}
+.tile.portal .pt-l.l2,.pv .pt-l.l2{animation-duration:var(--t2)}
+.tile.portal .pt-l.rv,.pv .pt-l.rv{animation-direction:reverse}
+.pt-k{position:absolute;left:50%;top:50%;width:calc(var(--d) * .42);height:calc(var(--d) * .42);margin:calc(var(--d) * -.21) 0 0 calc(var(--d) * -.21);border-radius:50%;will-change:transform,opacity;animation:pt-glow 3.4s ease-in-out infinite alternate paused}
+.pt-h{display:none}
+.portal.halo{z-index:1}
+.portal.halo .pt-h{display:block;position:absolute;left:50%;top:50%;width:calc(var(--s) * 2.8);height:calc(var(--s) * 2.8);margin:calc(var(--s) * -1.4) 0 0 calc(var(--s) * -1.4);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(226,238,255,.95) 0,rgba(170,214,255,.78) 32%,rgba(154,208,255,.52) 44%,rgba(201,182,255,.26) 60%,rgba(142,230,196,.08) 78%,rgba(154,208,255,0) 100%);will-change:opacity;animation:pt-halo 3.4s ease-in-out infinite alternate paused}
+.portal.on .pt-l,.portal.on .pt-k,.portal.on .pt-h,.pv .pt-l,.pv .pt-k{animation-play-state:running}
+@keyframes pt-spin{to{transform:rotate(360deg)}}
+@keyframes pt-glow{from{opacity:.55;transform:scale(.86)}to{opacity:1;transform:scale(1.1)}}
+@keyframes pt-halo{from{opacity:.75}to{opacity:1}}
+#veil{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#veil[hidden]{display:none}
+#veil .dim,#veil .pvw,#veil .flash,#veil .wh,#veil .night{position:fixed;display:block}
+#veil .dim{inset:0;z-index:18;background:#05070e;opacity:0;transition:opacity 1.1s ease-in}
+#veil.go .dim{opacity:.62}
+#veil .pvw{inset:0;z-index:19;overflow:hidden;mix-blend-mode:screen}
+#veil .pv{position:absolute;display:block;left:0;top:0;width:0;height:0;transform:translate(var(--x),var(--y)) scale(1) rotate(0deg);will-change:transform;transition:transform 1.9s cubic-bezier(.42,0,.78,.5)}
+#veil.go .pv{transform:translate(var(--x),var(--y)) scale(var(--z)) rotate(420deg)}
+#veil .flash{z-index:20;left:var(--x);top:var(--y);width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:radial-gradient(closest-side,#fff 0,#fff 40%,rgba(255,255,255,.75) 55%,rgba(238,241,250,.3) 64%,rgba(255,255,255,0) 71%);transform:scale(.01);will-change:transform;transition:transform .85s cubic-bezier(.6,0,.9,.4) 1.05s}
+#veil.go .flash{transform:scale(var(--f))}
+#veil .wh{inset:0;z-index:20;background:#fff;opacity:0}
+#veil.white .wh{opacity:1}
+#veil.white .dim,#veil.white .pvw,#veil.white .flash{display:none}
+#veil .night{inset:0;z-index:21;background:#000;opacity:0;transition:opacity .42s ease-in}
+#veil.dark .night{opacity:1}
+@media (prefers-reduced-motion:reduce){.pt-l,.pt-k,.pt-h{animation:none!important}}
+.portal,.pv{--d:calc(var(--s,120px) * 1.5);--t1:30s;--t2:46s}
+.pt-c{background:radial-gradient(circle,#0d1020 0,#090b14 58%,#0b0b0c 100%)}
+.pt-k{background:radial-gradient(circle,#fff 0,rgba(255,255,255,.92) 12%,rgba(238,241,250,.55) 28%,rgba(154,208,255,.22) 48%,rgba(201,182,255,.08) 60%,rgba(201,182,255,0) 70%)}
 </style>
 </head>
 <body>
@@ -57,6 +91,16 @@ footer p{margin:0}
 <div id="lbTop"><button id="lbX" type="button" aria-label="閉じる">×</button></div>
 <div id="stage"><button class="side" id="prev" type="button" aria-label="前の写真">‹</button><button class="side" id="next" type="button" aria-label="次の写真">›</button></div>
 </div>
+<div id="veil" hidden aria-hidden="true"></div>
+<template id="portal-art"><span class="pt-h"></span><span class="pt-c"><img class="pt-l l2 rv" src="portal/swirl1.webp" alt="" decoding="async" loading="lazy" draggable="false"><img class="pt-l" src="portal/swirl2.webp" alt="" decoding="async" loading="lazy" draggable="false"><span class="pt-k"></span></span></template>
+<!-- Portals: tiles that lead elsewhere (not photos). {"after":"NNN","href":"…","label":"…"} puts one right after photo NNN
+     (after the pair, when NNN is in a column of two); "after":"start" or "end" puts it first or last.
+     "size":"big" makes its row taller; "size":"wide" makes it a band across the page, after the row holding photo NNN;
+     "halo":true lets its light spill a little onto the photos around it.
+     "label" is what a screen reader says; no words show on the page. -->
+<script type="application/json" id="portal-list">
+[{"after": "128", "href": "game/", "label": "スタジオと庭を歩く"}]
+</script>
 <!-- Photo list. To add one: put NNN.jpg in photos/ and thumbs/ (a video: NNN.mp4 in videos/ and its still in thumbs/),
      then add {"n":"NNN","w":width,"h":height} (add ,"video":true for a video). Order here = order on the page.
      ,"st":1 puts this photo and the next one in one column, one above the other, so both show smaller
@@ -289,6 +333,19 @@ footer p{margin:0}
     return b;
   });
 
+  // portals: tiles that lead elsewhere (not photos)
+  const portals = JSON.parse((document.getElementById('portal-list') || {}).textContent || '[]');
+  const art = document.getElementById('portal-art');
+  const ptiles = portals.map(p => {
+    const a = document.createElement('a');
+    a.className = 'tile portal' + (p.halo ? ' halo' : '');
+    a.href = p.href;
+    a.setAttribute('aria-label', p.label);
+    a.appendChild(art.content.cloneNode(true));
+    a.addEventListener('click', ev => enter(a, ev));
+    return a;
+  });
+
   // a unit is one photo, or two photos in one column ("st":1 on the upper one)
   const units = [];
   for (let i = 0; i < list.length; i++) {
@@ -299,7 +356,28 @@ footer p{margin:0}
       units.push({ k: [i], a: list[i].w / list[i].h, lg: !!list[i].lg });
     }
   }
+  // a portal stands right after the photo named in "after" ("start": first, "end": last);
+  // a "wide" one is a band of its own, after the row holding that photo
+  const wides = [];
+  portals.forEach((p, j) => {
+    if (p.size === 'wide') { wides.push({ p: j, after: p.after }); return; }
+    const at = p.after === 'start' ? -1 : units.findIndex(U => U.k && U.k.some(k => list[k].n === p.after));
+    units.splice(p.after === 'start' ? 0 : at < 0 ? units.length : at + 1, 0, { p: j, a: 1, tall: p.size === 'big' });
+  });
+  const TALL = 1.6, WIDE = 1.15;   // a row holding a "big" portal is this tall (times the base height); a band is this tall
   const BIG = 1.3;   // a row holding an "lg" photo is this much taller (not when it also holds a column of two)
+
+
+  function band(j, H0) {
+    const div = document.createElement('div');
+    const hh = Math.round(H0 * WIDE);
+    div.className = 'mrow';
+    div.style.height = hh + 'px';
+    ptiles[j].style.width = '100%';
+    ptiles[j].style.setProperty('--s', hh + 'px');
+    div.appendChild(ptiles[j]);
+    return div;
+  }
 
   let lastW = 0;
   function layout() {
@@ -309,16 +387,17 @@ footer p{margin:0}
     const H0 = W < 600 ? 118 : W < 1000 ? 170 : 215;
     const frag = document.createDocumentFragment();
     let u = 0, r = 0;
+    for (const w of wides) if (w.after === 'start') frag.appendChild(band(w.p, H0));
     while (u < units.length) {
       const base = H0 * RHYTHM[r % RHYTHM.length];
       const row = [];
-      let sa = 0, sc = 0, big = false, pair = false, h = base;
+      let sa = 0, sc = 0, big = false, pair = false, tall = false, h = base;
       while (u < units.length) {
         const U = units[u];
         row.push(U);
-        if (U.c) { sc += U.c; pair = true; } else { sa += U.a; if (U.lg) big = true; }
+        if (U.c) { sc += U.c; pair = true; } else { sa += U.a; if (U.lg) big = true; if (U.tall) tall = true; }
         u++;
-        h = base * (big && !pair ? BIG : 1);
+        h = tall ? Math.max(base, H0 * TALL) : base * (big && !pair ? BIG : 1);
         if (sa * h + sc * (h - GAP) + GAP * (row.length - 1) >= W) break;
       }
       let rh = (W - GAP * (row.length - 1) + GAP * sc) / (sa + sc);
@@ -338,6 +417,10 @@ footer p{margin:0}
             col.appendChild(tiles[k]);
           }
           div.appendChild(col);
+        } else if (U.p !== undefined) {
+          ptiles[U.p].style.width = (U.a * rh).toFixed(2) + 'px';
+          ptiles[U.p].style.setProperty('--s', rh.toFixed(2) + 'px');
+          div.appendChild(ptiles[U.p]);
         } else {
           const k = U.k[0];
           tiles[k].style.width = (U.a * rh).toFixed(2) + 'px';
@@ -345,8 +428,10 @@ footer p{margin:0}
         }
       }
       frag.appendChild(div);
+      for (const w of wides) if (row.some(U => U.k && U.k.some(k => list[k].n === w.after))) frag.appendChild(band(w.p, H0));
       r++;
     }
+    for (const w of wides) if (w.after === 'end' || !list.some(it => it.n === w.after)) frag.appendChild(band(w.p, H0));
     box.textContent = '';
     box.appendChild(frag);
   }
@@ -406,6 +491,57 @@ footer p{margin:0}
     sx = null;
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
   });
+
+  // pressing a portal: the page dims, the swirl grows out of its tile and spins faster,
+  // its light fills the screen, white, then night, then the page opens
+  let going = false, timers = [];
+  const veil = document.getElementById('veil');
+  function enter(a, ev) {
+    if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   // new tab or window: a plain link
+    ev.preventDefault();
+    if (going) return;
+    going = true;
+    const href = a.href;
+    fetch(href).catch(() => {});   // the page starts loading while the light grows
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));   // to the farthest corner
+    const add = (cls, parent) => { const el = document.createElement('i'); el.className = cls; (parent || veil).appendChild(el); return el; };
+    veil.textContent = '';
+    veil.className = '';
+    veil.style.setProperty('--x', cx + 'px');
+    veil.style.setProperty('--y', cy + 'px');
+    if (!quiet) {
+      add('dim');
+      const s = parseFloat(a.style.getPropertyValue('--s')) || r.height;
+      const pv = add('pv', add('pvw'));   // laid on the page with "screen": the swirl's black adds nothing
+      pv.style.setProperty('--s', s + 'px');
+      for (const el of a.querySelectorAll('.pt-l, .pt-k')) {   // the same swirl, at the same turn
+        const c = pv.appendChild(el.cloneNode(true));
+        const an = el.getAnimations ? el.getAnimations()[0] : null;
+        if (an && an.currentTime) c.style.animationDelay = (-an.currentTime / 1000).toFixed(3) + 's';
+      }
+      pv.style.setProperty('--z', (R * 2.2 / (pv.firstChild.offsetWidth || s * 1.5)).toFixed(2));   // grows until it covers the screen
+      add('flash').style.setProperty('--f', (R * 1.08 / 32).toFixed(2));
+      add('wh');
+    }
+    add('night');
+    veil.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.add(quiet ? 'dark' : 'go')));
+    timers = quiet ? [setTimeout(() => { location.href = href; }, 450)]
+                   : [setTimeout(() => veil.classList.add('white'), 1900),
+                      setTimeout(() => veil.classList.add('dark'), 2050),
+                      setTimeout(() => { location.href = href; }, 2500)];
+  }
+  addEventListener('pageshow', ev => {   // back from the walk: the page as it was
+    if (!ev.persisted) return;
+    timers.forEach(clearTimeout); timers = [];
+    going = false; veil.hidden = true; veil.className = ''; veil.textContent = '';
+  });
+  if ('IntersectionObserver' in window) {   // the swirl turns only while it is on the screen
+    const io = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('on', e.isIntersecting); });
+    ptiles.forEach(a => io.observe(a));
+  } else ptiles.forEach(a => a.classList.add('on'));
 })();
 </script>
 </body>
