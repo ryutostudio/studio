@@ -439,10 +439,13 @@ footer p{margin:0}
   new ResizeObserver(() => layout()).observe(box);
 
   let cur = -1, sx = null, lastFocus = null;
+  let zs = 1, zx = 0, zy = 0, zg = null;   // pinch: the photo's size (1 = as it opens), its shift, the gesture going on
   function show(i) {
     cur = (i + list.length) % list.length;
     const it = list[cur];
     for (const el of stage.querySelectorAll('img,video')) el.remove();
+    zs = 1; zx = 0; zy = 0; zg = null;
+    stage.style.touchAction = it.video ? '' : 'none';   // a photo: two fingers zoom it (below); a video keeps its own controls
     let el;
     if (it.video) {
       el = document.createElement('video');
@@ -474,6 +477,7 @@ footer p{margin:0}
     for (const el of stage.querySelectorAll('img,video')) el.remove();
     if (lastFocus) lastFocus.focus();
     cur = -1;
+    zs = 1; zx = 0; zy = 0; zg = null;
   }
   document.getElementById('lbX').addEventListener('click', close);
   document.getElementById('prev').addEventListener('click', () => show(cur - 1));
@@ -484,13 +488,53 @@ footer p{margin:0}
     else if (ev.key === 'ArrowLeft') show(cur - 1);
     else if (ev.key === 'ArrowRight') show(cur + 1);
   });
-  stage.addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchstart', ev => { sx = ev.touches.length === 1 && zs === 1 ? ev.touches[0].clientX : null; }, { passive: true });   // a swipe turns the photo only at its own size
   stage.addEventListener('touchend', ev => {
     if (sx === null) return;
     const dx = ev.changedTouches[0].clientX - sx;
     sx = null;
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
   });
+  // two fingers on a photo zoom it in or out; while it is larger, one finger moves it.
+  // It is back at its own size when the photo changes or the viewer closes. Videos are left as they are.
+  const zimg = () => lb.hidden ? null : stage.querySelector('img');
+  const zmax = el => Math.max(4, el.naturalWidth / el.offsetWidth);   // 4 times, or more until the photo's own pixels
+  const zmid = t => { const r = stage.getBoundingClientRect(); return [(t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top]; };
+  const zgap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1;
+  function zset(el, s, x, y) {
+    const W = el.offsetWidth, H = el.offsetHeight, ox = el.offsetLeft, oy = el.offsetTop, CW = 2 * ox + W, CH = 2 * oy + H;
+    if (!W || !H) return;
+    s = Math.min(zmax(el), Math.max(1, s));
+    x = W * s <= CW ? (CW - W * s) / 2 - ox : Math.min(-ox, Math.max(CW - ox - W * s, x));   // no gap at an edge; a side smaller than the screen stays centred
+    y = H * s <= CH ? (CH - H * s) / 2 - oy : Math.min(-oy, Math.max(CH - oy - H * s, y));
+    zs = s; zx = x; zy = y;
+    el.style.transformOrigin = '0 0';
+    el.style.transform = s === 1 ? '' : 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  function zbegin(ev) {   // fingers down, or one lifted: go on from where the photo is now
+    const el = zimg(), t = ev.touches;
+    zg = null;
+    if (!el || !el.offsetWidth) return;
+    if (t.length >= 2) { const [mx, my] = zmid(t); zg = { d: zgap(t), s: zs, qx: (mx - el.offsetLeft - zx) / zs, qy: (my - el.offsetTop - zy) / zs }; }
+    else if (t.length === 1 && zs > 1) zg = { px: t[0].clientX, py: t[0].clientY, x: zx, y: zy };
+  }
+  stage.addEventListener('touchstart', zbegin, { passive: true });
+  stage.addEventListener('touchmove', ev => {
+    const el = zimg(), t = ev.touches;
+    if (!el || !zg) return;
+    ev.preventDefault();
+    if (zg.d && t.length >= 2) {
+      const [mx, my] = zmid(t), s = Math.min(zmax(el), Math.max(1, zg.s * zgap(t) / zg.d));
+      zset(el, s, mx - el.offsetLeft - s * zg.qx, my - el.offsetTop - s * zg.qy);   // the spot under the fingers stays under them
+    } else if (!zg.d && t.length === 1) zset(el, zs, zg.x + t[0].clientX - zg.px, zg.y + t[0].clientY - zg.py);
+  }, { passive: false });
+  stage.addEventListener('touchend', ev => {
+    const el = zimg();
+    if (el && !ev.touches.length && zs !== 1 && zs < 1.05) zset(el, 1, 0, 0);   // all but back at its own size: exactly back
+    zbegin(ev);
+  });
+  stage.addEventListener('touchcancel', zbegin);
+  addEventListener('resize', () => { const el = zimg(); if (el && zs !== 1) zset(el, 1, 0, 0); });   // the screen turned: back at its own size
 
   // pressing a portal: the page dims, the swirl grows out of its tile and spins faster,
   // its light fills the screen, white, then night, then the page opens
