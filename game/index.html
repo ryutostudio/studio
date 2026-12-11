@@ -1005,7 +1005,7 @@ function extraTextures() {
   Object.assign(P, s16TexturesB());
   Object.assign(P, s17Textures());
   Object.assign(P, s18Textures()); s18Wear(P);
-  Object.assign(P, s19Textures()); Object.assign(P, s20Textures()); Object.assign(P, s21Textures()); Object.assign(P, s22Textures()); Object.assign(P, s23Textures()); Object.assign(P, s24Textures()); Object.assign(P, s25Textures()); Object.assign(P, s26Textures()); Object.assign(P, s27Textures()); Object.assign(P, s28Textures()); Object.assign(P, s29Textures()); Object.assign(P, s31Textures()); Object.assign(P, s33Textures()); Object.assign(P, s34Textures()); Object.assign(P, s35Textures()); Object.assign(P, s37Textures()); Object.assign(P, s38Textures()); Object.assign(P, s45Textures()); Object.assign(P, s46Textures());
+  Object.assign(P, s19Textures()); Object.assign(P, s20Textures()); Object.assign(P, s21Textures()); Object.assign(P, s22Textures()); Object.assign(P, s23Textures()); Object.assign(P, s24Textures()); Object.assign(P, s25Textures()); Object.assign(P, s26Textures()); Object.assign(P, s27Textures()); Object.assign(P, s28Textures()); Object.assign(P, s29Textures()); Object.assign(P, s31Textures()); Object.assign(P, s33Textures()); Object.assign(P, s34Textures()); Object.assign(P, s35Textures()); Object.assign(P, s37Textures()); Object.assign(P, s38Textures()); Object.assign(P, s45Textures()); Object.assign(P, s46Textures()); Object.assign(P, s50Textures());
   return P;
 }
 const clkFrame = (x, y, z, yaw) => { const f = [Math.sin(yaw), Math.cos(yaw)], Rv = [Math.cos(yaw), -Math.sin(yaw)]; return (u, v, off) => [x + Rv[0] * u + f[0] * off, y + v, z + Rv[1] * u + f[1] * off]; };
@@ -2190,18 +2190,18 @@ function eastWall14() {
   { const ks = seed; seed = 2611; wainscot20(F); seed = ks; }
   fireMirror(XW, 5.33, 6.33, 1.05);
   blackChair(9.98, 5.86, -PI / 2);
-  const Z0 = 4.15, Z1 = 6.0, Y0 = 1.06, Y1 = 2.47, XS = XW - 0.07, XG = XW - 0.02;
+  const Z0 = 4.15, Z1 = 6.0, Y0 = 1.06, Y1 = JY1, XS = XW - 0.07, XG = XW - 0.02;
   DRY = true; quadS('jglow', 'u', [[XG, Y0, Z0], [XG, Y0, Z1], [XG, Y1, Z1], [XG, Y1, Z0]], [[0, 0], [1, 0], [1, 1], [0, 1]], [0.4, 0.52, 0.62], 4, 2); DRY = false;
-  quadS('jaliM', 'a', [[XS, Y0, Z0], [XS, Y0, Z1], [XS, Y1, Z1], [XS, Y1, Z0]], [[0, 0], [1, 0], [1, 1], [0, 1]], [1.05, 1.0, 0.98], 8, 6);
+  quadS('jaliM50', 'a', [[XS, Y0, Z0], [XS, Y0, Z1], [XS, Y1, Z1], [XS, Y1, Z0]], [[0, 0], [1, 0], [1, 1], [0, 1]], [1.05, 1.0, 0.98], 8, 6);
   const zA = t => lerp(Z0, Z1, t), yA = t => lerp(Y0, Y1, t);
   for (const zz of [Z0 - 0.005, Z1 + 0.005]) quadS('dwood', 'o', [[XW, Y0, zz], [XS - 0.03, Y0, zz], [XS - 0.03, Y1, zz], [XW, Y1, zz]], [[0, 0], [0.2, 0], [0.2, 1], [0, 1]], [0.16, 0.08, 0.045]);
   const RW = [0.2, 0.1, 0.055], rail = (a, b, r) => tube('dwood', [[XS - 0.012, a[1], a[0]], [XS - 0.012, b[1], b[0]]], [r, r], 4, RW, { raw: true });
   for (const t of [0, 0.2461, 0.4987, 0.7513, 1]) rail([zA(t), Y0 - 0.01], [zA(t), Y1], t === 0 || t === 1 ? 0.028 : 0.017);
-  for (const v of [0, 0.104, 0.8754, 1]) rail([Z0 - 0.02, yA(v)], [Z1 + 0.02, yA(v)], v === 0 || v === 1 ? 0.026 : 0.015);
+  for (const v of [0, 0.133, 0.8412, 1]) rail([Z0 - 0.02, yA(v)], [Z1 + 0.02, yA(v)], v === 0 || v === 1 ? 0.026 : 0.015);
   box('dwood', XW - 0.13, Y0 - 0.05, Z0 - 0.04, XW - 0.005, Y0 - 0.005, Z1 + 0.04, [0.18, 0.1, 0.06], 0.6);
   DRY = true; lamp(XW - 0.3, 1.67, (Z0 + Z1) / 2, [0.22, 0.29, 0.34], 1.6); glow(XW - 0.12, 1.67, (Z0 + Z1) / 2, 1.3, [0.035, 0.05, 0.06]); DRY = false; jaliOpen19(F, CE, XW);
-  frame(XS - 0.02, 1.5, 4.47, 0.21, 0.31, SY, 'silhL', { fc: [0.06, 0.05, 0.04], fw: 0.022, off: 0.0 });
-  frame(XS - 0.02, 1.56, 5.74, 0.21, 0.31, SY, 'silhM', { fc: [0.06, 0.05, 0.04], fw: 0.022, off: 0.0 });
+  frame(XS - 0.02, 1.424, 4.47, 0.21, 0.31, SY, 'silhL', { fc: [0.06, 0.05, 0.04], fw: 0.022, off: 0.0 });
+  frame(XS - 0.02, 1.467, 5.74, 0.21, 0.31, SY, 'silhM', { fc: [0.06, 0.05, 0.04], fw: 0.022, off: 0.0 });
   DRY = true; crystalChand(9.92, 1.5, 5.06, 0.82, CE, { light: 1.6, dense: 1.3 }); DRY = false; { const ks = seed; seed = 1975; DRY = true; sacChand18(9.92, 1.5, 5.06, 0.75, CE, { light: 1.6 }); DRY = false; seed = ks; }
   { const p = [XW - 0.03, 1.0, 4.98]; lathe('metal', p[0], p[2], [[0.02, p[1] - 0.04], [0.026, p[1] - 0.01], [0.02, p[1] + 0.005]], 8, [0.7, 0.52, 0.22]); tube('white', [[p[0], p[1], p[2] - 0.015], [p[0] - 0.005, p[1] + 0.04, p[2]], [p[0], p[1], p[2] + 0.015]], [0.004, 0.004, 0.004], 3, [0.66, 0.5, 0.22], { raw: true }); }
   quadS('plaq14', 'o', [[XW - 0.012, 0.95, 5.06], [XW - 0.012, 0.95, 5.18], [XW - 0.012, 1.1, 5.18], [XW - 0.012, 1.1, 5.06]], [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8]], [0.9, 0.8, 0.6]);
@@ -2212,16 +2212,16 @@ function eastWall14() {
     for (let i = 0; i < 3; i++) { const zz = zc - 0.14 + i * 0.13; tube('white', [[xx, y1 - 0.06, zz], [xx - 0.01, y1 - 0.25, zz + 0.01]], [0.002, 0.002], 3, [0.3, 0.26, 0.2], { raw: true }); for (let k = 0; k < 7; k++) card3('lfDry', xx - 0.01, y1 - 0.28 - k * 0.035, zz + rr(-0.03, 0.03), 0.06, 0.05, PI / 2 + rr(-0.5, 0.5), rr(-0.3, 0.3), [1.0, 0.9, 0.62]); } }
   rtable2(10.24, 4.36, F, 0.17, 0.7); candlePhone(10.24, F + 0.7, 4.36, -PI / 2 + 0.4);
   blob('white', 10.3, F + 0.73, 4.24, 0.03, 0.025, 0.03, [0.78, 0.6, 0.28], { pass: 'o', jit: 0.15, seg: 7, rings: 4 });
-  dropClock(XW, 1.94, 6.08, SY, { r: 0.088, dial: 'e1', col: [0.4, 0.24, 0.12], bw: 0.17, bh: 0.2 });
+  dropClock(XW, 1.86, 6.1, SY, { r: 0.09, dial: 'e1', col: [0.4, 0.24, 0.12], bw: 0.12, bh: 0.3 });
   DRY = true; quadS('plaq14', 'o', [[XW - 0.035, 1.99, 6.22], [XW - 0.035, 1.99, 6.5], [XW - 0.035, 2.26, 6.5], [XW - 0.035, 2.26, 6.22]], [[0, 0], [1, 0], [1, 1], [0, 1]], [1.05, 0.98, 0.85]);
   box('dwood', XW - 0.035, 1.99, 6.22, XW - 0.005, 2.26, 6.5, [0.75, 0.62, 0.38], 1, { noE: true, noW: true }); DRY = false;
-  dropClock(XW, 1.6, 6.44, SY, { r: 0.1, dial: 'e2', oct: true, col: [0.36, 0.2, 0.1], bw: 0.21, bh: 0.24, label: true });
-  dropClock(XW, 1.93, 6.86, SY, { r: 0.105, dial: 'e3', col: [0.38, 0.24, 0.13], bw: 0.21, bh: 0.26, bob: 0.03 });
-  shadeLamp('bell', 10.12, 1.98, 6.82, CE, 'pale', { s: 0.8, g: 0.55, light: 1.1 });
-  { const z0 = 6.98, z1 = 7.17, K = [0.08, 0.07, 0.06]; box('dwood', XW - 0.16, 1.62, z0, XW, 1.66, z1, K, 1, {}); box('dwood', XW - 0.16, 1.98, z0, XW, 2.02, z1, K, 1, {});
-    for (let i = 0; i < 6; i++) { const zz = lerp(z0 + 0.015, z1 - 0.015, i / 5), P = []; for (let k = 0; k <= 6; k++) P.push([XW - 0.15, 1.66 + k * 0.053, zz]); tube('dwood', P, P.map((_, k) => k % 2 ? 0.011 : 0.006), 5, K, { raw: true }); } }
-  clkWood(10.2, 1.94, 7.2, 0.1, PI, 'e4', [0.42, 0.3, 0.14]);
-  quadS('mirr14', 'o', [[10.02, 1.25, 7.19], [9.92, 1.25, 7.19], [9.92, 1.9, 7.19], [10.02, 1.9, 7.19]], [[0, 0], [0.3, 0], [0.3, 1], [0, 1]], [1.3, 1.2, 1.0]);
+  dropClock(XW, 1.5, 6.5, SY, { r: 0.11, dial: 'e2', oct: true, col: [0.36, 0.2, 0.1], bw: 0.16, bh: 0.28, label: true });
+  dropClock(XW, 1.8, 6.88, SY, { r: 0.12, dial: 'e3', col: [0.38, 0.24, 0.13], bw: 0.2, bh: 0.27, bob: 0.034 });
+  shadeLamp('bell', 10.12, 1.88, 6.82, CE, 'pale', { s: 0.8, g: 0.55, light: 1.1 });
+  DRY = true; { const z0 = 6.98, z1 = 7.17, K = [0.08, 0.07, 0.06]; box('dwood', XW - 0.16, 1.62, z0, XW, 1.66, z1, K, 1, {}); box('dwood', XW - 0.16, 1.98, z0, XW, 2.02, z1, K, 1, {});
+    for (let i = 0; i < 6; i++) { const zz = lerp(z0 + 0.015, z1 - 0.015, i / 5), P = []; for (let k = 0; k <= 6; k++) P.push([XW - 0.15, 1.66 + k * 0.053, zz]); tube('dwood', P, P.map((_, k) => k % 2 ? 0.011 : 0.006), 5, K, { raw: true }); } } DRY = false;
+  DRY = true; clkWood(10.2, 1.94, 7.2, 0.1, PI, 'e4', [0.42, 0.3, 0.14]); DRY = false;
+  quadS('mirr14', 'o', [[9.83, 1.33, 7.19], [9.75, 1.33, 7.19], [9.75, 1.91, 7.19], [9.83, 1.91, 7.19]], [[0, 0], [0.3, 0], [0.3, 1], [0, 1]], [1.3, 1.2, 1.0]);
   { const P = clkFrame(9.74, 2.16, 7.53, SY), r = 0.14; tube('dwood', [P(0, 0, 0.004), P(0, 0, 0.06)], [r * 1.3, r * 1.26], 24, [0.2, 0.12, 0.08], { raw: true }); clkRing(9.74, 2.16, 7.53, r * 1.18, SY, 0.062, r * 0.1, [0.16, 0.1, 0.07]); clkFace(9.74, 2.16, 7.53, r, SY, 'e5', 0.066); }
   dropClock(9.74, 1.58, 7.56, SY, { r: 0.14, dial: 'e6', oct: true, col: [0.16, 0.16, 0.2], bw: 0.26, bh: 0.22, inlay: [0.82, 0.7, 0.42], th: 0.075 });
   quadS('frost', 'o', [[9.735 - 0.08, 1.12, 7.48], [9.735 - 0.08, 1.12, 7.64], [9.735 - 0.08, 1.21, 7.64], [9.735 - 0.08, 1.21, 7.48]], [[0, 0], [1, 0], [1, 1], [0, 1]], [0.55, 0.85, 0.8]);
@@ -4127,7 +4127,7 @@ function bigGlobe19(x, z, s) {
   { const ring = []; for (let i = 0; i <= 18; i++) { const a = -0.15 + i / 18 * (PI + 0.3); ring.push([x + Math.cos(a) * r * 1.06 * 0.3, cy + Math.sin(a) * r * 1.06, z - Math.cos(a) * r * 1.06 * 0.95]); } tube('white', ring, ring.map(() => 0.009 * s), 4, [0.36, 0.26, 0.12], { raw: true }); }
 }
 function jaliOpen19(F, CE, XW) {
-  const Z0 = 4.15, Z1 = 6.0, Y0 = 1.06, Y1 = 2.47, C = [0.95, 0.95, 0.95];
+  const Z0 = 4.15, Z1 = 6.0, Y0 = 1.06, Y1 = JY1, C = [0.95, 0.95, 0.95];
   wallQ('darkplast', XW - 0.004, 3.45, XW - 0.004, Z0 - 0.005, F, CE, 0.85, C, { cell: 0.45 });
   wallQ('darkplast', XW - 0.004, Z1 + 0.005, XW - 0.004, 7.2, F, CE, 0.85, C, { cell: 0.45, ou: Z1 - 3.45 });
   wallQ('darkplast', XW - 0.004, Z0 - 0.005, XW - 0.004, Z1 + 0.005, F, Y0 - 0.05, 0.85, C, { cell: 0.45, ou: Z0 - 3.45 });
@@ -4640,7 +4640,7 @@ function s20Textures() {
   return P;
 }
 function wainscot20(F) {
-  const H = F + 0.8, C = [0.62, 0.56, 0.52], T = 0.05, XW = 10.5, PX = 9.736, PZ = 7.196;
+  const H = F + 0.9, C = [0.62, 0.56, 0.52], T = 0.05, XW = 10.5, PX = 9.736, PZ = 7.196;
   const runs = [[XW - T, 4.07, XW - T, PZ - T, [-1, 0]], [PX - T, PZ - T, XW - T, PZ - T, [0, -1]], [PX - T, PZ - T, PX - T, 7.818, [-1, 0]]];
   box('conc20', XW - T, F, 4.07, XW - 0.002, H, PZ - T, C, 0.5);
   box('conc20', PX - T, F, PZ - T, XW - T, H, PZ, C, 0.5);
@@ -9225,7 +9225,7 @@ function ducts46(CE) {
     tube('white', [[XW - 0.005, CE - 0.1, z], [x + r, CE - 0.1, z]], [0.006, 0.006], 3, [0.3, 0.3, 0.3], { raw: true }); }
 }
 function ventClock46() {
-  const XW = 10.5, zc = 6.36, yc = 2.125, h = 0.135, BR = [0.82, 0.62, 0.28], P = (w, y, z) => [XW - w, y, z];
+  const XW = 10.5, zc = 6.46, yc = 2.01, h = 0.14, BR = [0.82, 0.62, 0.28], P = (w, y, z) => [XW - w, y, z];
   quadS('white', 'o', [P(0.004, yc - h, zc + h), P(0.004, yc - h, zc - h), P(0.004, yc + h, zc - h), P(0.004, yc + h, zc + h)], [[0, 0], [1, 0], [1, 1], [0, 1]], [0.02, 0.018, 0.016]);
   { const f = [P(0.008, yc - h, zc - h), P(0.008, yc - h, zc + h), P(0.008, yc + h, zc + h), P(0.008, yc + h, zc - h), P(0.008, yc - h, zc - h)]; tube('white', f, f.map(() => 0.008), 4, [0.08, 0.07, 0.06], { raw: true }); }
   const g = h - 0.02, gf = 0.045;
@@ -9278,12 +9278,12 @@ function lowerWin46(X) {
   box('dwood', X, yc - 0.004, zc - 0.004, X + 0.008, yc + 0.004, zc + 0.004, col, 1);
 }
 function jaliChand46(CE) {
-  const XS = 10.43, z = 5.04, x = 10.235, yb = CE - 0.045, BR = [0.6, 0.44, 0.19], IR = [0.08, 0.07, 0.06];
+  const XS = 10.43, z = 5.04, x = 10.235, yb = JY1 - 0.03, BR = [0.6, 0.44, 0.19], IR = [0.08, 0.07, 0.06];
   box('white', XS - 0.006, yb - 0.08, z - 0.03, XS + 0.004, yb + 0.02, z + 0.03, IR, 1);
   tube('white', [[XS, yb, z], [x, yb, z]], [0.009, 0.009], 5, IR, { raw: true });
   { const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16, a = t * 1.5 * PI, r = 0.05 * (1 - t * 0.5); pts.push([XS - 0.02 - (1 - Math.cos(a)) * 0.065 * (1 - t * 0.3), yb - 0.01 - Math.sin(a) * r, z]); } tube('white', pts, pts.map(() => 0.005), 4, IR, { raw: true }); }
   const bead = (bx, by, bz, r, h, k = 1) => { const c = rnd(), kk = k * (0.27 + c * 0.37); lathe('white', bx, bz, [[0.001, by - h], [r * 0.78, by - h * 0.55], [r, by - h * 0.05], [r * 0.72, by + h * 0.55], [0.001, by + h]], 8, [1.0 * kk, 0.74 * kk, 0.4 * kk], { pass: 'u', rot: rnd() * 2 }); if (c > 0.965) glow(bx, by, bz, r * 2.2, [0.36, 0.29, 0.17], rnd() * 0.5); };
-  const y0 = 1.7, H = 0.25, R = 0.155, yc = y0 + 0.135;
+  const y0 = 1.62, H = 0.25, R = 0.155, yc = y0 + 0.135;
   tube('metal', [[x, yb, z], [x, yc + 0.04, z]], [0.0045, 0.0045], 5, BR, { raw: true });
   lathe('metal', x, z, [[0.004, yc + 0.05], [0.01, yc + 0.042], [0.006, yc + 0.034], [0.02, yc + 0.03], [0.046, yc + 0.018], [0.048, yc + 0.004], [0.022, yc - 0.012], [0.009, yc - 0.03]], 10, BR);
   for (let i = 0; i < 11; i++) { const a = i / 11 * TAU; bead(x + Math.cos(a) * 0.052, yc + 0.014, z + Math.sin(a) * 0.052, 0.0135, 0.014, 1.1); }
@@ -9351,6 +9351,187 @@ function s46(F, CE) {
   mix19(46211); cage46(SWX1); lowerWin46(SWX1);
   mix19(46221); jaliChand46(CE);
   mix19(46231); dollWin46(F);
+  SP = sp; seed = ks;
+}
+const JY1 = 2.18;
+const DUCT = { x0: 10.2, z0: 4.06, z1: 6.0 };
+Object.assign(DIALS, {
+  e7: { bg: '#c49a48', rim: '#74551f', age: 0.75, num: 'arabic', fam: 'serif', fs: 15, nr: 0.7, col: '#26190b', rings: [0.86], hands: 'spade', h: 10, m: 8, cap: '#26190b' }
+});
+function s50Textures() {
+  const P = {}, ks = seed;
+  {
+    const W = 384, H = 233;
+    P.jaliM50 = cvs(W, H, x => { seed = 1501;
+      const im = x.createImageData(W, H), a = im.data, hole = new Uint8Array(W * H), relief = new Float32Array(W * H);
+      const base = (px, py) => { const g = 0.86 + 0.1 * Math.sin(py * 0.9 + Math.sin(px * 0.05) * 3) + 0.05 * Math.sin(px * 0.31 + py * 0.07) + (rnd() - 0.5) * 0.12; return [64 * g, 31 * g, 17 * g]; };
+      const inR = (px, py, r) => px >= r[0] && px < r[2] && py >= r[1] && py < r[3];
+      const panels = [];
+      const L = 8, T = 8, R = W - 8, B = H - 8, FT = 37, FB = 202, cols = [L, 92, 97, 189, 194, 286, 291, R];
+      panels.push({ k: 'frieze', r: [L, T, R, FT - 3], n: 15 }); panels.push({ k: 'frieze', r: [L, FB + 3, R, B], n: 15 });
+      const C0 = [cols[0], cols[1]], C1 = [cols[2], cols[3]], C2 = [cols[4], cols[5]], C3 = [cols[6], cols[7]];
+      panels.push({ k: 'lat', r: [C0[0], FT + 2, C0[1], 66] }, { k: 'lat', r: [C0[0], 71, C0[1], 179] }, { k: 'carve', r: [C0[0], 184, C0[1], FB - 2], m: 'spray' });
+      panels.push({ k: 'carve', r: [C1[0], FT + 2, C1[1], 87], m: 'rose' }, { k: 'lat', r: [C1[0], 92, C1[1], 110] }, { k: 'carve', r: [C1[0], 115, C1[1], FB - 2], m: 'medal' });
+      panels.push({ k: 'carve', r: [C2[0], FT + 2, C2[1], 116], m: 'medal' }, { k: 'lat', r: [C2[0], 121, C2[1], 139] }, { k: 'carve', r: [C2[0], 144, C2[1], FB - 2], m: 'rose' });
+      panels.push({ k: 'lat', r: [C3[0], FT + 2, C3[1], 66] }, { k: 'lat', r: [C3[0], 71, C3[1], 179] }, { k: 'carve', r: [C3[0], 184, C3[1], FB - 2], m: 'spray' });
+      const setH = (px, py) => { px |= 0; py |= 0; if (px >= 0 && py >= 0 && px < W && py < H) hole[py * W + px] = 1; };
+      const disc = (cx, cy, r, f) => { for (let yy = Math.floor(cy - r); yy <= cy + r; yy++) for (let xx = Math.floor(cx - r); xx <= cx + r; xx++) if ((xx + 0.5 - cx) ** 2 + (yy + 0.5 - cy) ** 2 <= r * r) f(xx, yy); };
+      const bump = (cx, cy, rx, ry, h, rot = 0) => { const c = Math.cos(rot), s = Math.sin(rot), m = Math.max(rx, ry); for (let yy = Math.floor(cy - m); yy <= cy + m; yy++) for (let xx = Math.floor(cx - m); xx <= cx + m; xx++) { if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const dx = xx + 0.5 - cx, dy = yy + 0.5 - cy, u = (dx * c + dy * s) / rx, v = (-dx * s + dy * c) / ry, d = u * u + v * v; if (d < 1) relief[yy * W + xx] += h * Math.sqrt(1 - d); } };
+      for (const p of panels) {
+        const [x0, y0, x1, y1] = p.r, w = x1 - x0, h = y1 - y0;
+        if (p.k === 'lat') {
+          const cs = 9.5, nx = Math.max(1, Math.round((w - 4) / cs)), ny = Math.max(1, Math.round((h - 4) / cs)), sx = (w - 4) / nx, sy = (h - 4) / ny;
+          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const cx = x0 + 2 + (i + 0.5) * sx, cy = y0 + 2 + (j + 0.5) * sy, r = Math.min(sx, sy) * 0.36;
+            for (let yy = Math.floor(cy - r); yy <= cy + r; yy++) for (let xx = Math.floor(cx - r); xx <= cx + r; xx++) { const dx = Math.abs(xx + 0.5 - cx), dy = Math.abs(yy + 0.5 - cy); if (dx + dy <= r * 1.3 && dx <= r && dy <= r) setH(xx, yy); }
+            if (i < nx - 1 && j < ny - 1) disc(cx + sx / 2, cy + sy / 2, 1.1, setH); }
+          for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) relief[yy * W + xx] += 0.25;
+        } else if (p.k === 'frieze') {
+          const n = p.n, cw = w / n;
+          for (let i = 0; i < n; i++) { const cx = x0 + (i + 0.5) * cw, top = y0 + 4, bot = y1 - 3, r = cw * 0.32;
+            for (let yy = top; yy < bot; yy++) for (let xx = Math.floor(cx - r - 1); xx <= cx + r + 1; xx++) { const dx = Math.abs(xx + 0.5 - cx), yt = top + r * 0.9 - Math.sqrt(Math.max(0, r * r - dx * dx)) * 0.9; if (dx < r && yy > yt) relief[yy * W + xx] += 0.55 - 0.25 * dx / r; }
+            const qy = top + (bot - top) * 0.42; for (const [ox, oy] of [[-1.6, 0], [1.6, 0], [0, -1.6], [0, 1.6]]) disc(cx + ox, qy + oy, 1.25, setH);
+            for (let yy = Math.round(qy + 3.5); yy < bot - 2; yy++) { setH(cx - 1.8, yy); setH(cx + 1.2, yy); } }
+        } else {
+          const cx = x0 + w / 2, cy = y0 + h / 2, s = Math.min(w, h) / 2;
+          for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const e = Math.min(xx - x0, x1 - 1 - xx, yy - y0, y1 - 1 - yy); relief[yy * W + xx] += e < 3 ? 0.65 : 0.05; }
+          if (p.m === 'rose' || p.m === 'medal') {
+            const R0 = s * (p.m === 'medal' ? 0.82 : 0.72);
+            for (let k = 0; k < 8; k++) { const t = k / 8 * TAU; bump(cx + Math.cos(t) * R0 * 0.5, cy + Math.sin(t) * R0 * 0.5, R0 * 0.36, R0 * 0.16, 0.9, t); }
+            for (let k = 0; k < 8; k++) { const t = (k + 0.5) / 8 * TAU; bump(cx + Math.cos(t) * R0 * 0.38, cy + Math.sin(t) * R0 * 0.38, R0 * 0.2, R0 * 0.1, 0.6, t); }
+            bump(cx, cy, R0 * 0.17, R0 * 0.17, 1.1);
+            for (let k = 0; k < 16; k++) { const t = (k + 0.25) / 16 * TAU; disc(cx + Math.cos(t) * R0 * 0.93, cy + Math.sin(t) * R0 * 0.93, 1.3, setH); }
+            if (p.m === 'medal') { for (let k = 0; k < 36; k++) { const t = k / 36 * TAU; bump(cx + Math.cos(t) * R0 * 1.06, cy + Math.sin(t) * R0 * 1.06, 2.2, 2.2, 0.45); } }
+            for (const [qx, qy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const bx = cx + qx * (w / 2 - 9), by = cy + qy * (h / 2 - 9); for (let k = 0; k < 4; k++) bump(bx - qx * k * 4.5, by - qy * (k % 2) * 3, 4.5, 2.2, 0.75, qx * qy * 0.8 + k * 0.3); disc(bx - qx * 2, by - qy * 6, 1.1, setH); }
+            if (h > 2.2 * w || h > 120) { for (const dy of [-1, 1]) { const yy = cy + dy * (h / 2 - s * 0.55); bump(cx, yy, s * 0.42, s * 0.22, 0.8); for (let k = 0; k < 6; k++) bump(cx + (k - 2.5) * s * 0.18, yy, s * 0.1, s * 0.16, 0.55); } }
+          } else {
+            for (let k = 0; k < 11; k++) { const t = k / 10, px = x0 + 8 + t * (w - 16), py = cy + Math.sin(t * TAU * 1.2) * h * 0.22; bump(px, py, 3, 3, 0.7); bump(px + 3, py - 5 * Math.cos(t * 9), 4.2, 2, 0.8, 0.7 + t); if (k % 3 === 1) disc(px - 2, py + 5, 1.1, setH); }
+          }
+        }
+      }
+      for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+        const i = py * W + px, o = i * 4;
+        if (hole[i]) { a[o] = 8; a[o + 1] = 12; a[o + 2] = 16; a[o + 3] = 0; continue; }
+        const c = base(px, py), r0 = relief[i], rl = px > 0 && py > 0 ? relief[i - W - 1] : r0, rd = px < W - 1 && py < H - 1 ? relief[i + W + 1] : r0;
+        let k = 0.82 + r0 * 0.28 + (rl - rd) * 0.9;
+        const hu = (px > 0 && py > 0 && hole[i - W - 1]) || (py > 0 && hole[i - W]), hd = (px < W - 1 && py < H - 1 && hole[i + W + 1]) || (py < H - 1 && hole[i + W]);
+        if (hu) k *= 0.55; else if (hd) k *= 1.35;
+        const fr = px < L || px >= R || py < T || py >= B || (py >= FT - 3 && py < FT + 2) || (py >= FB - 2 && py < FB + 3) || cols.some((c2, j) => j % 2 === 1 && j < 7 && px >= c2 && px < cols[j + 1]);
+        if (fr) k *= 1.08 + 0.12 * ((px + py) % 9 === 0 ? 1 : 0);
+        a[o] = clamp(c[0] * k, 0, 255); a[o + 1] = clamp(c[1] * k, 0, 255); a[o + 2] = clamp(c[2] * k, 0, 255); a[o + 3] = 255;
+      }
+      x.putImageData(im, 0, 0);
+    });
+  }
+  seed = 5019;
+  P.duct50 = cvs(64, 64, x => {
+    x.fillStyle = '#33231a'; x.fillRect(0, 0, 64, 64);
+    for (let i = 0; i < 90; i++) { const k = rr(0.8, 1.22); x.fillStyle = rgb(51 * k, 35 * k, 26 * k, rr(0.18, 0.45)); x.fillRect(rr(-8, 64) | 0, rr(0, 64) | 0, rr(10, 40) | 0, 1); }
+    x.fillStyle = 'rgba(12,8,6,0.55)'; x.fillRect(41, 0, 1, 64);
+    for (let i = 0; i < 18; i++) { x.fillStyle = rgb(rr(88, 112), rr(74, 92), rr(60, 74), rr(0.18, 0.4)); x.fillRect(rr(0, 64) | 0, rr(0, 64) | 0, rr(1, 4) | 0, 1); }
+    for (let i = 0; i < 10; i++) { x.fillStyle = `rgba(8,6,4,${rr(0.15, 0.35)})`; x.beginPath(); x.ellipse(rr(0, 64), rr(0, 64), rr(2, 7), rr(1, 3), 0, 0, TAU); x.fill(); }
+    grain(x, 64, 64, 10); });
+  seed = 5011;
+  P.cab50 = cvs(64, 128, x => {
+    x.fillStyle = '#35261a'; x.fillRect(0, 0, 64, 128);
+    for (let i = 0; i < 60; i++) { const k = rr(0.7, 1.3), px = rr(0, 64); x.fillStyle = rgb(54 * k, 38 * k, 26 * k, rr(0.25, 0.6)); x.fillRect(px | 0, 0, rr(1, 3) | 0, 128); }
+    for (let i = 0; i < 26; i++) { const px = rr(0, 64), y0 = rr(0, 128); x.fillStyle = `rgba(20,13,8,${rr(0.3, 0.6)})`; x.fillRect(px | 0, y0 | 0, 1, rr(10, 60) | 0); }
+    for (let i = 0; i < 260; i++) { x.fillStyle = rgb(rr(120, 150), rr(112, 136), rr(100, 120), rr(0.12, 0.35)); x.fillRect(rr(0, 64) | 0, rr(0, 128) | 0, 1, rr(1, 4) | 0); }
+    for (let i = 0; i < 14; i++) { x.fillStyle = rgb(rr(70, 90), rr(50, 64), rr(34, 44), rr(0.2, 0.4)); x.beginPath(); x.ellipse(rr(0, 64), rr(0, 128), rr(2, 6), rr(6, 18), 0, 0, TAU); x.fill(); }
+    grain(x, 64, 128, 12); });
+  seed = 5013;
+  P.hglass50 = cvs(32, 64, x => {
+    x.fillStyle = '#0f110f'; x.fillRect(0, 0, 32, 64);
+    for (let i = 0; i < 150; i++) { const px = rr(0, 32), py = rr(0, 64), r = rr(0.8, 1.8); x.fillStyle = `rgba(${rr(40, 70) | 0},${rr(46, 76) | 0},${rr(42, 68) | 0},${rr(0.35, 0.8)})`; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); x.fillStyle = 'rgba(0,0,0,0.6)'; x.beginPath(); x.arc(px + r * 0.5, py + r * 0.5, r * 0.6, 0, TAU); x.fill(); }
+    grain(x, 32, 64, 8); });
+  seed = 5015;
+  P.carve50 = cvs(96, 56, x => {
+    const W = 96, H = 56, im = x.createImageData(W, H), a = im.data, rel = new Float32Array(W * H);
+    const bump = (cx, cy, rx, ry, h, rot = 0) => { const c = Math.cos(rot), s = Math.sin(rot), m = Math.max(rx, ry); for (let yy = Math.floor(cy - m); yy <= cy + m; yy++) for (let xx = Math.floor(cx - m); xx <= cx + m; xx++) { if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const dx = xx + 0.5 - cx, dy = yy + 0.5 - cy, u = (dx * c + dy * s) / rx, v = (-dx * s + dy * c) / ry, d = u * u + v * v; if (d < 1) rel[yy * W + xx] = Math.max(rel[yy * W + xx], h * Math.sqrt(1 - d)); } };
+    const flower = (cx, cy, r) => { for (let k = 0; k < 5; k++) { const t = k / 5 * TAU + rr(-0.2, 0.2); bump(cx + Math.cos(t) * r * 0.55, cy + Math.sin(t) * r * 0.55, r * 0.5, r * 0.36, 1.0, t); } bump(cx, cy, r * 0.28, r * 0.28, 1.25); };
+    for (let i = 0; i < 16; i++) bump(rr(8, 88), rr(8, 48), rr(4, 8), rr(1.8, 3), 0.7, rr(0, PI));
+    flower(48, 26, 12); flower(26, 18, 8); flower(70, 17, 8); flower(22, 40, 7); flower(74, 40, 7.5); flower(48, 47, 6); flower(9, 25, 5); flower(88, 27, 5);
+    for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+      const i = py * W + px, o = i * 4, r0 = rel[i], rl = px > 0 && py > 0 ? rel[i - W - 1] : r0, rd = px < W - 1 && py < H - 1 ? rel[i + W + 1] : r0;
+      let k = 0.55 + r0 * 0.5 + (rl - rd) * 1.3; const rim = r0 > 0.05 && r0 < 0.3;
+      let c = [42, 29, 19].map(v => v * k * rr(0.92, 1.08));
+      if (r0 < 0.04) c = [rr(70, 92), rr(66, 84), rr(60, 74)].map(v => v * 0.7);
+      if (rim && rnd() < 0.25) c = [118, 108, 96];
+      a[o] = clamp(c[0], 0, 255); a[o + 1] = clamp(c[1], 0, 255); a[o + 2] = clamp(c[2], 0, 255); a[o + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); });
+  seed = 5017;
+  P.label50 = cvs(48, 32, x => {
+    x.clearRect(0, 0, 48, 32);
+    x.fillStyle = '#d6c89c'; x.beginPath(); x.moveTo(2, 4); for (let i = 0; i <= 12; i++) x.lineTo(2 + i * 3.7, 3 + rr(-1.5, 2.5)); x.lineTo(46, 12); x.lineTo(45, 27); for (let i = 12; i >= 0; i--) x.lineTo(2 + i * 3.7, 28 + rr(-2.5, 1.5)); x.lineTo(1, 16); x.closePath(); x.fill();
+    x.fillStyle = '#9fb49a'; x.fillRect(3, 13, 42, 6);
+    x.fillStyle = 'rgba(40,32,24,0.85)'; for (const [y, w] of [[7, 30], [10, 36], [15, 38], [21, 34], [24, 22]]) { const x0 = (48 - w) / 2; for (let i = 0; i < w; i += 2) if (rnd() < 0.8) x.fillRect(x0 + i, y, 1, y === 15 ? 2 : 1); }
+    for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(120,96,60,${rr(0.15, 0.4)})`; x.fillRect(rr(2, 46) | 0, rr(4, 27) | 0, rr(1, 3) | 0, 1); }
+    grain(x, 48, 32, 10); });
+  seed = ks; return P;
+}
+function ductCover50(CE) {
+  const { x0, z0, z1 } = DUCT, XW = 10.5, y0 = JY1, C = [0.42, 0.4, 0.38];
+  quadS('duct50', 'o', [[x0, y0, z0], [x0, y0, z1], [x0, CE, z1], [x0, CE, z0]], [[0, 0], [(z1 - z0) / 0.9, 0], [(z1 - z0) / 0.9, (CE - y0) / 0.9], [0, (CE - y0) / 0.9]], C, 6, 1);
+  quadS('duct50', 'o', [[x0, y0, z0], [XW, y0, z0], [XW, y0, z1], [x0, y0, z1]], [[0, 0], [0, (XW - x0) / 0.9], [(z1 - z0) / 0.9, (XW - x0) / 0.9], [(z1 - z0) / 0.9, 0]], C.map(v => v * 0.85), 6, 1);
+  quadS('duct50', 'o', [[x0, y0, z1], [XW, y0, z1], [XW, CE, z1], [x0, CE, z1]], [[0, 0], [(XW - x0) / 0.9, 0], [(XW - x0) / 0.9, (CE - y0) / 0.9], [0, (CE - y0) / 0.9]], C.map(v => v * 0.95));
+  tube('white', [[x0 + 0.002, y0 + 0.002, z0], [x0 + 0.002, y0 + 0.002, z1 - 0.002]], [0.004, 0.004], 3, [0.17, 0.13, 0.1], { raw: true });
+  tube('white', [[x0 + 0.002, y0 + 0.002, z1 - 0.002], [XW, y0 + 0.002, z1 - 0.002]], [0.004, 0.004], 3, [0.17, 0.13, 0.1], { raw: true });
+  tube('white', [[x0 + 0.002, y0 + 0.002, z1 - 0.002], [x0 + 0.002, CE - 0.002, z1 - 0.002]], [0.004, 0.004], 3, [0.16, 0.12, 0.1], { raw: true });
+  quadS('white', 'o', [[x0 - 0.0015, CE - 0.012, z0], [x0 - 0.0015, CE - 0.012, z1], [x0 - 0.0015, CE, z1], [x0 - 0.0015, CE, z0]], [[0, 0], [1, 0], [1, 1], [0, 1]], [0.05, 0.04, 0.03]);
+}
+function cabinet50(F) {
+  const XB = 9.686, ZC = 7.6, y0 = F + 0.015, OK = [0.66, 0.62, 0.59], DK = [0.54, 0.5, 0.47], PALE = [0.5, 0.45, 0.4];
+  const X = w => XB - w, Z = u => ZC + u;
+  const front = (tex, u0, u1, ya, yb, w, col, uv = [[0, 0], [1, 0], [1, 1], [0, 1]], pass = 'o') => quadS(tex, pass, [[X(w), ya, Z(u0)], [X(w), ya, Z(u1)], [X(w), yb, Z(u1)], [X(w), yb, Z(u0)]], uv, col);
+  const blk = (tex, u0, u1, ya, yb, w0, w1, col, o = {}) => box(tex, X(w1), ya, Z(u0), X(w0), yb, Z(u1), col, 0.6, Object.assign({ noE: w0 === 0 }, o));
+  blk('cab50', -0.155, 0.155, y0, y0 + 0.034, 0, 0.19, DK);
+  blk('cab50', -0.15, 0.15, y0 + 0.034, y0 + 0.04, 0, 0.183, OK);
+  blk('cab50', -0.142, 0.142, y0 + 0.04, y0 + 0.044, 0, 0.176, DK);
+  const yC = y0 + 0.044, yT = y0 + 0.806, D = 0.165, HU = 0.134;
+  blk('cab50', -HU, HU, yC, yT, 0, D, OK, { noT: true });
+  front('carve50', -0.113, 0.113, yC + 0.01, yC + 0.112, D + 0.002, [0.72, 0.68, 0.65]);
+  { const f = [[X(D + 0.004), yC + 0.006, Z(-0.118)], [X(D + 0.004), yC + 0.006, Z(0.118)], [X(D + 0.004), yC + 0.117, Z(0.118)], [X(D + 0.004), yC + 0.117, Z(-0.118)], [X(D + 0.004), yC + 0.006, Z(-0.118)]]; tube('white', f, f.map(() => 0.006), 4, [0.16, 0.11, 0.07], { raw: true }); }
+  const dy0 = yC + 0.122, dy1 = yT - 0.012, du = 0.125, DW = D + 0.012;
+  blk('cab50', -du, du, dy0, dy1, D, DW, OK, { noE: true });
+  { const f = [[X(DW + 0.003), dy0 + 0.03, Z(-du + 0.026)], [X(DW + 0.003), dy0 + 0.03, Z(du - 0.026)], [X(DW + 0.003), dy1 - 0.03, Z(du - 0.026)], [X(DW + 0.003), dy1 - 0.03, Z(-du + 0.026)], [X(DW + 0.003), dy0 + 0.03, Z(-du + 0.026)]]; tube('white', f, f.map(() => 0.007), 4, [0.17, 0.12, 0.08], { raw: true }); }
+  const gy0 = yC + 0.321, gy1 = yC + 0.611;
+  front('hglass50', -0.05, 0.05, gy0, gy1, DW + 0.002, [1, 1, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+  { const f = [[X(DW + 0.006), gy0 - 0.006, Z(-0.057)], [X(DW + 0.006), gy0 - 0.006, Z(0.057)], [X(DW + 0.006), gy1 + 0.006, Z(0.057)], [X(DW + 0.006), gy1 + 0.006, Z(-0.057)], [X(DW + 0.006), gy0 - 0.006, Z(-0.057)]]; tube('white', f, f.map(() => 0.008), 4, [0.12, 0.09, 0.06], { raw: true }); }
+  { const p = [X(DW), gy1, Z(0.106)]; tube('white', [p, [p[0] - 0.012, p[1], p[2]]], [0.006, 0.006], 5, [0.3, 0.26, 0.22], { raw: true }); blob46('white', p[0] - 0.016, p[1], p[2], 0.006, 0.011, 0.011, [0.55, 0.52, 0.48], { pass: 'o', jit: 0, seg: 8, rings: 4 }); }
+  { const yp = yC + 0.421, uP = 0.106, B = [0.62, 0.48, 0.24];
+    const pts = []; for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push([X(DW + 0.004 + Math.sin(t * PI) * 0.008), yp - 0.026 + t * 0.052, Z(uP + Math.sin(t * TAU) * 0.005)]); } tube('metal', pts, pts.map(() => 0.0028), 4, B, { raw: true });
+    for (const s of [-1, 1]) { const c = []; for (let i = 0; i <= 6; i++) { const a = i / 6 * TAU * 0.8; c.push([X(DW + 0.002), yp + s * 0.03 + Math.sin(a) * 0.006 * s, Z(uP + Math.cos(a) * 0.006)]); } tube('metal', c, c.map(() => 0.002), 3, B, { raw: true }); } }
+  front('label50', -0.012, 0.062, yC + 0.168, yC + 0.218, DW + 0.0015, [1, 1, 1], [[0, 0], [1, 0], [1, 1], [0, 1]], 'a');
+  for (const yh of [dy0 + 0.07, dy1 - 0.07]) blk('metal', -du - 0.004, -du + 0.004, yh - 0.025, yh + 0.025, D - 0.002, D + 0.008, [0.2, 0.17, 0.14]);
+  front('white', -du - 0.003, -du, dy0, dy1, D + 0.001, [0.03, 0.025, 0.02]);
+  blk('cab50', -0.138, 0.138, yT - 0.012, yT, 0, D + 0.008, DK);
+  blk('cab50', -0.1425, 0.1425, yT, yT + 0.014, 0, 0.18, OK, { bot: true });
+  for (const u of [-HU, HU]) tube('white', [[X(D) + 0.001, yC + 0.01, Z(u)], [X(D) + 0.001, yT - 0.015, Z(u)]], [0.0025, 0.0025], 3, PALE, { raw: true });
+  tube('white', [[X(0.18) + 0.001, yT + 0.014, Z(-0.1425)], [X(0.18) + 0.001, yT + 0.014, Z(0.1425)]], [0.0025, 0.0025], 3, PALE, { raw: true });
+  tube('white', [[X(0.19) + 0.001, y0 + 0.034, Z(-0.155)], [X(0.19) + 0.001, y0 + 0.034, Z(0.155)]], [0.0025, 0.0025], 3, PALE, { raw: true });
+  solid(X(0.19), Z(-0.155), XB, Z(0.155));
+}
+function upsideChair50() {
+  const ZW = 7.196, XC = 10.26, yb = 1.41, yS = 1.85, K = [0.13, 0.11, 0.11], G = [0.6, 0.46, 0.24];
+  const P = (u, y, w) => [XC - u, y, ZW - w];
+  for (const u of [-0.135, 0.135]) { const pts = []; for (let k = 0; k <= 14; k++) pts.push(P(u * (1 - k * 0.004), lerp(yb - 0.01, yS + 0.42, k / 14), 0.028)); tube('dwood', pts, pts.map((_, k) => k % 2 ? 0.016 : 0.011), 6, K, { raw: true }); }
+  const arc = []; for (let k = 0; k <= 10; k++) { const t = k / 10; arc.push(P(lerp(-0.13, 0.13, t), yb + 0.02 - Math.sin(t * PI) * 0.035, 0.03)); }
+  tube('dwood', arc, arc.map(() => 0.018), 6, K, { raw: true });
+  for (let k = 1; k < 10; k += 2) { const p = arc[k]; blob46('white', p[0], p[1] - 0.012, p[2] - 0.006, 0.009, 0.006, 0.006, G, { pass: 'o', jit: 0, seg: 5, rings: 3 }); }
+  const ys = yS - 0.13;
+  for (let i = 0; i < 6; i++) { const u = -0.1 + i * 0.04, pts = []; for (let k = 0; k <= 8; k++) pts.push(P(u, lerp(yb + 0.035, ys, k / 8), 0.03)); tube('dwood', pts, pts.map((_, k) => k % 2 ? 0.01 : 0.0065), 5, K, { raw: true }); }
+  tube('dwood', [P(-0.13, ys, 0.03), P(0.13, ys, 0.03)], [0.011, 0.011], 5, K, { raw: true });
+  for (let i = 0; i < 4; i++) { const a0 = -0.12 + i * 0.06, pts = []; for (let k = 0; k <= 6; k++) { const t = k / 6; pts.push(P(a0 + t * 0.06, ys + 0.015 + Math.sin(t * PI) * 0.045, 0.03)); } tube('dwood', pts, pts.map(() => 0.0055), 4, K, { raw: true }); }
+  box('dwood', XC - 0.165, yS, ZW - 0.27, XC + 0.165, yS + 0.032, ZW - 0.015, K, 0.5, { bot: true });
+  floorQ('dwood', XC - 0.15, ZW - 0.255, XC + 0.15, ZW - 0.03, yS - 0.002, 0.5, [0.24, 0.21, 0.2], 0.3, true);
+  for (const u of [-0.14, 0.14]) { const pts = []; for (let k = 0; k <= 8; k++) pts.push(P(u * (1 + k * 0.006), yS + 0.032 + k * 0.05, 0.25)); tube('dwood', pts, pts.map((_, k) => k % 2 ? 0.017 : 0.012), 6, K, { raw: true }); }
+}
+function s50(F, CE) {
+  const ks = seed, sp = SP; SP = SPC.studio;
+  mix19(50101); ductCover50(CE);
+  mix19(50111); cabinet50(F);
+  mix19(50121); upsideChair50();
+  mix19(50131); dropClock(9.96, 1.73, 7.198, PI, { r: 0.1, dial: 'e7', col: [0.42, 0.3, 0.14], bw: 0.15, bh: 0.3, bob: 0.028 });
   SP = sp; seed = ks;
 }
 function buildWorld() {
@@ -9973,6 +10154,7 @@ function buildStudio() {
   s42(F, CEIL);
   s45(F, CEIL);
   s46(F, CEIL);
+  s50(F, CEIL);
 }
 function rtable(x, z, r, h) { lathe('dwood', x, z, [[r, h - 0.03], [r * 1.02, h - 0.015], [r, h]], 12, [0.55, 0.42, 0.33], { cap: true }); lathe('dwood', x, z, [[r * 0.5, 0.04], [0.03, 0.12], [0.03, h - 0.03]], 6, [0.36, 0.28, 0.23]); post(x, z, r + 0.03); }
 function chairS(x, z, yaw) {
