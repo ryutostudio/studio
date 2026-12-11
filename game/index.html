@@ -2230,8 +2230,8 @@ function eastWall14() {
   DRY = true; chainLantern(9.58, 0.98, 7.64, CE); DRY = false;
   DRY = true; gramoHorn(XW - 0.06, 1.12, 7.04, [-0.55, 0.72, -0.42], 0.5); DRY = false;
   { const x = XW - 0.07, y = 1.22, z = 6.06; lathe('frost', x, z, [[0.022, y - 0.04], [0.03, y + 0.04]], 4, [1.6, 1.2, 0.7], { pass: 'u', rot: PI / 4 }); lathe('metal', x, z, [[0.034, y + 0.04], [0.008, y + 0.075]], 4, [0.6, 0.45, 0.2], { rot: PI / 4 }); lathe('metal', x, z, [[0.025, y - 0.04], [0.01, y - 0.06]], 4, [0.6, 0.45, 0.2], { rot: PI / 4 }); glow(x, y, z, 0.35, [0.5, 0.36, 0.18]); lamp(x - 0.1, y, z, [1.0, 0.75, 0.42], 1.2); }
-  shadeLamp('tulip', 9.15, 2.08, 4.78, CE, 'pale', { s: 0.62, g: 0.5, light: 1.0 }); shadeLamp('tulip', 9.62, 2.0, 5.36, CE, 'pale', { s: 0.62, g: 0.5, light: 0.9 });
-  shadeLamp('tulip', 9.9, 2.2, 5.95, CE, 'pale', { s: 0.62, g: 0.5, light: 0.9 }); shadeLamp('tulip', 10.05, 2.32, 6.5, CE, 'pale', { s: 0.6, g: 0.5 });
+  shadeLamp('tulip', 9.15, 2.25, 4.78, CE, 'pale', { s: 0.62, g: 0.5, light: 1.0 }); shadeLamp('tulip', 9.62, 2.24, 5.36, CE, 'pale', { s: 0.62, g: 0.5, light: 0.9 });
+  shadeLamp('tulip', 9.9, 2.26, 5.95, CE, 'pale', { s: 0.62, g: 0.5, light: 0.9 }); shadeLamp('tulip', 10.05, 2.32, 6.5, CE, 'pale', { s: 0.6, g: 0.5 });
   for (const [x, z, s] of [[9.3, 4.45, 0.8], [9.75, 5.5, 0.7], [10.0, 4.7, 0.85], [9.9, 6.25, 0.75]]) dryBunch(x, z, CE - 0.04, s);
   twigs([10.35, 2.38, 5.9], [-0.25, -0.12, 1], 1.4, 0.022, 2, 1441, { col: [0.62, 0.52, 0.3], xmax: 10.46, zmax: 7.15 });
   berryBranch([10.3, 2.4, 6.05], [-0.3, -0.25, 1], 1.0, 1443, { xmax: 10.45 });
@@ -8849,7 +8849,7 @@ function footstool45(x, z, F) {
 }
 function s45(F, CE) {
   const ks = seed;
-  mix19(45101); vitrine45(8.08, 2.88, F, PI / 2, 0.95);
+  mix19(45101); vitrine45(8.08, 2.93, F, PI / 2, 0.95 * 0.85);
   mix19(45201); sideboard45(F, CE);
   mix19(45301); drumTable45(7.05, 1.78, F, 0.26);
   mix19(45311); footstool45(7.06, 1.86, F);
@@ -9061,27 +9061,39 @@ function goldBear46(x, y, z, yaw, s = 1) {
       tube('white', [P(-0.012 + sx * 0.006, 0.22, 0.042), P(-0.012 + sx * 0.02, 0.18, 0.05), P(-0.012 + sx * 0.026, 0.15, 0.046)], [0.007 * s, 0.006 * s, 0.004 * s], 4, BL, { raw: true }); } }
 }
 function bobbinStand46(x, z, F) {
-  const yaw = PI / 4, L = LW15(x, z, yaw), BK = [0.075, 0.068, 0.062], H = 0.9, HS = 0.5, A = 0.17, a = 0.14;
-  const bob = (u, w) => { const c = L(u, 0, w), pr = [[0.012, F], [0.02, F + 0.012], [0.016, F + 0.03]]; for (let y = F + 0.05; y < F + H - 0.05; y += 0.034) pr.push([0.016, y - 0.009], [0.024, y], [0.016, y + 0.009]); pr.push([0.02, F + H - 0.035], [0.022, F + H - 0.012]); lathe('dwood', c[0], c[2], pr, 7, BK); };
-  for (const [u, w] of [[-a, -a], [a, -a], [a, a], [-a, a]]) bob(u, w);
-  LB15(L, 'dwood', -A, F + H - 0.012, -A, A, F + H + 0.014, A, [0.09, 0.08, 0.07], 0.5);
-  LB15(L, 'dwood', -a - 0.025, F + H - 0.06, -a - 0.025, a + 0.025, F + H - 0.012, a + 0.025, BK, 0.5, { noT: true });
-  LB15(L, 'dwood', -a - 0.03, F + HS - 0.02, -a - 0.03, a + 0.03, F + HS, a + 0.03, [0.09, 0.08, 0.07], 0.5);
-  { const y0 = F + HS, s2 = 0.11, h = 0.25, Lc = LW15(x, z, yaw + 0.3), C = (u, y, w) => Lc(u, y, w), out = n => { const p = Lc(n[0], 0, n[1]), o = Lc(0, 0, 0); return [p[0] - o[0], 0, p[2] - o[2]]; };
-    LB15(Lc, 'frost', -s2 + 0.012, y0 + 0.012, -s2 + 0.012, s2 - 0.012, y0 + h - 0.012, s2 - 0.012, [1.35, 1.32, 1.22], 1, { pass: 'u' });
+  const yaw = 0, L = LW15(x, z, yaw), BK = [0.075, 0.068, 0.062], BRN = [0.8, 0.53, 0.3], H = 0.9, HS = 0.5, A = 0.105, aT = 0.08, aB = 0.115;
+  const legAt = (t, s1, s2) => { const k = lerp(aB, aT, t); return L(s1 * k, F + t * H, s2 * k); };
+  const leg = (s1, s2) => { const pts = [], rads = [], at = (y, r) => { const t = (y - F) / H; pts.push(legAt(t, s1, s2)); rads.push(r); };
+    at(F, 0.012); at(F + 0.012, 0.02); at(F + 0.03, 0.016); for (let y = F + 0.05; y < F + H - 0.05; y += 0.034) { at(y - 0.009, 0.016); at(y, 0.024); at(y + 0.009, 0.016); }
+    at(F + H - 0.035, 0.02); at(F + H - 0.012, 0.02); tube('dwood', pts, rads, 7, BK, { raw: true }); };
+  for (const [s1, s2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) leg(s1, s2);
+  LB15(L, 'dwood', -A, F + H - 0.012, -A, A, F + H + 0.014, A, BRN, 0.5);
+  LB15(L, 'dwood', -aT - 0.01, F + H - 0.058, -aT - 0.01, aT + 0.01, F + H - 0.012, aT + 0.01, BK, 0.5, { noT: true });
+  { const k = lerp(aB, aT, HS / H) + 0.014; LB15(L, 'dwood', -k, F + HS - 0.02, -k, k, F + HS, k, BRN.map(c => c * 0.92), 0.5); }
+  { const y0 = F + HS, s2 = 0.074, h = 0.21, Lc = LW15(x, z, yaw + 0.7), C = (u, y, w) => Lc(u, y, w), out = n => { const p = Lc(n[0], 0, n[1]), o = Lc(0, 0, 0); return [p[0] - o[0], 0, p[2] - o[2]]; };
+    LB15(Lc, 'frost', -s2 + 0.01, y0 + 0.01, -s2 + 0.01, s2 - 0.01, y0 + h - 0.01, s2 - 0.01, [1.35, 1.32, 1.22], 1, { pass: 'u' });
     for (const [n, P4] of [[[0, 1], [C(-s2, y0, s2), C(s2, y0, s2), C(s2, y0 + h, s2), C(-s2, y0 + h, s2)]], [[1, 0], [C(s2, y0, s2), C(s2, y0, -s2), C(s2, y0 + h, -s2), C(s2, y0 + h, s2)]],
       [[0, -1], [C(s2, y0, -s2), C(-s2, y0, -s2), C(-s2, y0 + h, -s2), C(s2, y0 + h, -s2)]], [[-1, 0], [C(-s2, y0, -s2), C(-s2, y0, s2), C(-s2, y0 + h, s2), C(-s2, y0 + h, -s2)]]])
       face17('filig46', P4, out(n), [0.9, 0.9, 0.9], [[0, 0], [1, 0], [1, 1], [0, 1]], 'a');
-    for (const [u, w] of [[-s2, -s2], [s2, -s2], [s2, s2], [-s2, s2]]) tube('white', [C(u, y0, w), C(u, y0 + h, w)], [0.006, 0.006], 4, [0.06, 0.055, 0.05], { raw: true });
-    const ap = C(0, y0 + h + 0.07, 0); for (const [u, w] of [[-s2, -s2], [s2, -s2], [s2, s2], [-s2, s2]]) tube('white', [C(u, y0 + h, w), ap], [0.006, 0.004], 4, [0.06, 0.055, 0.05], { raw: true });
-    LB15(Lc, 'dwood', -s2 - 0.008, y0 + h - 0.004, -s2 - 0.008, s2 + 0.008, y0 + h + 0.006, s2 + 0.008, [0.06, 0.055, 0.05], 0.5);
-    { const ring = []; for (let i = 0; i <= 10; i++) { const t = i / 10 * TAU; ring.push([ap[0] + Math.cos(t) * 0.014, ap[1] + 0.016 + Math.sin(t) * 0.014, ap[2]]); } tube('white', ring, ring.map(() => 0.003), 3, [0.06, 0.055, 0.05], { raw: true }); }
-    glow(x, y0 + h * 0.5, z, 0.6, [0.36, 0.34, 0.3]); glow(x, y0 + h * 0.5, z, 0.16, [0.9, 0.88, 0.82]); lamp(x, y0 + h * 0.6, z, [0.82, 0.8, 0.74], 1.35); }
+    for (const [u, w] of [[-s2, -s2], [s2, -s2], [s2, s2], [-s2, s2]]) tube('white', [C(u, y0, w), C(u, y0 + h, w)], [0.005, 0.005], 4, [0.06, 0.055, 0.05], { raw: true });
+    const ap = C(0, y0 + h + 0.055, 0); for (const [u, w] of [[-s2, -s2], [s2, -s2], [s2, s2], [-s2, s2]]) tube('white', [C(u, y0 + h, w), ap], [0.005, 0.0035], 4, [0.06, 0.055, 0.05], { raw: true });
+    LB15(Lc, 'dwood', -s2 - 0.007, y0 + h - 0.004, -s2 - 0.007, s2 + 0.007, y0 + h + 0.005, s2 + 0.007, [0.06, 0.055, 0.05], 0.5);
+    { const ring = []; for (let i = 0; i <= 10; i++) { const t = i / 10 * TAU; ring.push([ap[0] + Math.cos(t) * 0.012, ap[1] + 0.014 + Math.sin(t) * 0.012, ap[2]]); } tube('white', ring, ring.map(() => 0.0028), 3, [0.06, 0.055, 0.05], { raw: true }); }
+    glow(x, y0 + h * 0.5, z, 0.5, [0.34, 0.32, 0.28]); glow(x, y0 + h * 0.5, z, 0.13, [0.9, 0.88, 0.82]); lamp(x, y0 + h * 0.6, z, [0.82, 0.8, 0.74], 1.3); }
   { const yt = F + H + 0.014, Lp = LW15(x, z, yaw);
-    LB15(Lp, 'dwood', -0.075, yt, -0.075, 0.075, yt + 0.022, 0.075, [0.62, 0.44, 0.26], 0.5); LB15(Lp, 'dwood', -0.055, yt + 0.022, -0.055, 0.055, yt + 0.04, 0.055, [0.66, 0.47, 0.28], 0.5);
-    const y = yt + 0.04, tx = x, tz = z, d = v3n([0.62, 0, -0.78]), q = (k, yy) => [tx + d[0] * k, y + yy, tz + d[2] * k];
-    for (let i = 0; i < 3; i++) { const a2 = i / 3 * TAU + 0.4; tube('white', [[tx, y + 0.13, tz], [tx + Math.cos(a2) * 0.05, y, tz + Math.sin(a2) * 0.05]], [0.004, 0.004], 3, [0.5, 0.4, 0.2], { raw: true }); }
-    tube('metal', [q(-0.07, 0.11), q(0.08, 0.19)], [0.016, 0.022], 8, [0.78, 0.58, 0.26], { raw: true }); tube('metal', [q(-0.1, 0.1), q(-0.05, 0.12)], [0.011, 0.012], 6, [0.5, 0.38, 0.16], { raw: true }); }
+    LB15(Lp, 'dwood', -0.075, yt, -0.06, 0.075, yt + 0.022, 0.06, [0.62, 0.44, 0.26], 0.5); LB15(Lp, 'dwood', -0.056, yt + 0.022, -0.044, 0.056, yt + 0.04, 0.044, [0.66, 0.47, 0.28], 0.5);
+    const y = yt + 0.04, GB = [0.6, 0.44, 0.18], DK = [0.075, 0.088, 0.075];
+    lathe('metal', x, z, [[0.032, y], [0.03, y + 0.008], [0.016, y + 0.014], [0.011, y + 0.03], [0.011, y + 0.11], [0.015, y + 0.116], [0.015, y + 0.126], [0.009, y + 0.132]], 10, GB);
+    const d = v3n([0.8, 0.46, -0.38]), p = v3n(v3x(d, [0, 1, 0])), up = v3x(p, d), C = [x, y + 0.165, z], at = (k, side, o = 0) => [C[0] + d[0] * k + p[0] * side + up[0] * o, C[1] + d[1] * k + up[1] * o, C[2] + d[2] * k + p[2] * side + up[2] * o];
+    for (const sd of [-1, 1]) tube('metal', [[x, y + 0.128, z], [x + p[0] * sd * 0.018, y + 0.142, z + p[2] * sd * 0.018], at(0, sd * 0.02, -0.018)], [0.005, 0.005, 0.005], 5, GB, { raw: true });
+    for (const sd of [-1, 1]) { const sw = sd * 0.029;
+      tube('white', [at(-0.115, sw), at(-0.095, sw), at(-0.09, sw), at(-0.05, sw), at(0.07, sw), at(0.105, sw), at(0.125, sw)], [0.011, 0.012, 0.016, 0.02, 0.021, 0.025, 0.026], 10, DK, { raw: true });
+      tube('metal', [at(0.122, sw), at(0.132, sw)], [0.028, 0.028], 10, GB, { raw: true });
+      tube('metal', [at(-0.093, sw), at(-0.087, sw)], [0.0175, 0.0175], 10, GB, { raw: true });
+      tube('white', [at(0.131, sw), at(0.1312, sw)], [0.022, 0.022], 10, [0.03, 0.04, 0.05], { raw: true });
+      blob46('white', ...at(-0.055, sw, 0.004), 0.026, 0.024, 0.026, DK, { pass: 'o', jit: 0, seg: 8, rings: 5 }); }
+    tube('metal', [at(-0.06, -0.012), at(-0.06, 0.012)], [0.011, 0.011], 8, GB, { raw: true });
+    tube('metal', [at(0.04, -0.008), at(0.04, 0.008)], [0.007, 0.007], 6, GB, { raw: true }); }
 }
 function cushion46(tex, x, z, yb, r, h, col, sideCol, sideTex = tex) {
   const N = 20, M = 5, top = (i, k) => { const a = i / N * TAU, t = k / M, rr2 = r * (1 - t), y = yb + h * (0.72 + 0.28 * Math.sin(t * PI / 2)); return [x + Math.cos(a) * rr2, y, z + Math.sin(a) * rr2]; };
@@ -9267,27 +9279,26 @@ function lowerWin46(X) {
   box('dwood', X, yc - 0.004, zc - 0.004, X + 0.008, yc + 0.004, zc + 0.004, col, 1);
 }
 function jaliChand46(CE) {
-  const XS = 10.43, z = 5.04, x = 10.2, yb = CE - 0.045, BR = [0.62, 0.46, 0.2], IR = [0.08, 0.07, 0.06];
+  const XS = 10.43, z = 5.04, x = 10.235, yb = CE - 0.045, BR = [0.6, 0.44, 0.19], IR = [0.08, 0.07, 0.06];
   box('white', XS - 0.006, yb - 0.08, z - 0.03, XS + 0.004, yb + 0.02, z + 0.03, IR, 1);
   tube('white', [[XS, yb, z], [x, yb, z]], [0.009, 0.009], 5, IR, { raw: true });
-  { const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16, a = t * 1.5 * PI, r = 0.06 * (1 - t * 0.5); pts.push([XS - 0.02 - (1 - Math.cos(a)) * 0.08 * (1 - t * 0.3), yb - 0.01 - Math.sin(a) * r, z]); } tube('white', pts, pts.map(() => 0.005), 4, IR, { raw: true }); }
-  const bead = (bx, by, bz, r, h, k = 1) => { const c = rnd(), kk = k * (0.36 + c * 0.64); lathe('white', bx, bz, [[0.001, by - h], [r, by], [0.001, by + h]], 8, [0.98 * kk, 0.86 * kk, 0.6 * kk], { pass: 'u', rot: rnd() * 2 }); if (c > 0.94) glow(bx, by, bz, r * 2.6, [0.6, 0.52, 0.36], rnd() * 0.5); };
-  const yc = 1.865, y0 = 1.7, H = 0.32, R = 0.19;
-  tube('metal', [[x, yb, z], [x, yc + 0.045, z]], [0.0045, 0.0045], 5, BR, { raw: true });
-  lathe('metal', x, z, [[0.004, yc + 0.05], [0.018, yc + 0.038], [0.026, yc + 0.026], [0.06, yc + 0.018], [0.062, yc - 0.002], [0.026, yc - 0.01], [0.011, yc - 0.028]], 10, BR);
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 12; i++) { const a = (i + row * 0.5) / 12 * TAU, rr2 = 0.066 - row * 0.008; bead(x + Math.cos(a) * rr2, yc + 0.006 - row * 0.024, z + Math.sin(a) * rr2, 0.0105, 0.011, 1.0); }
-  { const pts = [], rad = []; for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push([x, lerp(yc - 0.028, y0 + 0.01, t), z]); rad.push(0.007 + 0.003 * Math.abs(Math.sin(t * PI * 5))); } tube('metal', pts, rad, 6, BR, { raw: true }); }
-  { const ring = []; for (let i = 0; i <= 32; i++) { const a = i / 32 * TAU; ring.push([x + Math.cos(a) * R, y0, z + Math.sin(a) * R]); } tube('metal', ring, ring.map(() => 0.006), 4, BR, { raw: true }); }
-  for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.4; tube('metal', [[x, y0 + 0.012, z], [x + Math.cos(a) * R, y0, z + Math.sin(a) * R]], [0.003, 0.003], 3, BR, { raw: true }); }
-  for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; bead(x + Math.cos(a) * (R + 0.004), y0 + 0.013, z + Math.sin(a) * (R + 0.004), 0.0155, 0.0145, 1.05); }
-  const prof = t => (t < 0.3 ? R : R * Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.3) / 0.72, 2))));
-  for (let i = 0; i < 34; i++) { const a = (i + 0.5) / 34 * TAU, ca = Math.cos(a), sa = Math.sin(a);
-    for (let j = 0; j < 14; j++) { const t = (j + 0.5 + (i % 2) * 0.5) / 14.5, r = prof(t) + rr(-0.003, 0.003); if (r < 0.022) break; const aj = a + rr(-0.02, 0.02); bead(x + Math.cos(aj) * r, y0 - t * H + rr(-0.003, 0.003), z + Math.sin(aj) * r, 0.0158, 0.0132, 0.95); } }
-  for (const [r, yy, n, m] of [[0.126, y0 - 0.05, 16, 4], [0.08, y0 - 0.11, 11, 4], [0.04, y0 - 0.17, 7, 3]]) {
-    for (let i = 0; i < n; i++) { const a = i / n * TAU + r * 9; for (let j = 0; j < m; j++) bead(x + Math.cos(a) * r, yy - 0.02 - j * 0.022, z + Math.sin(a) * r, 0.0125, 0.011, 0.75); } }
-  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; bead(x + Math.cos(a) * 0.02, y0 - H - 0.01, z + Math.sin(a) * 0.02, 0.011, 0.011, 1.0); }
-  drop(x, y0 - H - 0.045, z, 0.015, 0.85);
-  glow(x, y0 - 0.13, z, 0.36, [0.3, 0.24, 0.15]); glow(x, y0 - 0.12, z, 0.13, [0.7, 0.6, 0.42]); lamp(x, y0 - 0.12, z, [0.92, 0.76, 0.5], 1.6);
+  { const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16, a = t * 1.5 * PI, r = 0.05 * (1 - t * 0.5); pts.push([XS - 0.02 - (1 - Math.cos(a)) * 0.065 * (1 - t * 0.3), yb - 0.01 - Math.sin(a) * r, z]); } tube('white', pts, pts.map(() => 0.005), 4, IR, { raw: true }); }
+  const bead = (bx, by, bz, r, h, k = 1) => { const c = rnd(), kk = k * (0.27 + c * 0.37); lathe('white', bx, bz, [[0.001, by - h], [r * 0.78, by - h * 0.55], [r, by - h * 0.05], [r * 0.72, by + h * 0.55], [0.001, by + h]], 8, [1.0 * kk, 0.74 * kk, 0.4 * kk], { pass: 'u', rot: rnd() * 2 }); if (c > 0.965) glow(bx, by, bz, r * 2.2, [0.36, 0.29, 0.17], rnd() * 0.5); };
+  const y0 = 1.7, H = 0.25, R = 0.155, yc = y0 + 0.135;
+  tube('metal', [[x, yb, z], [x, yc + 0.04, z]], [0.0045, 0.0045], 5, BR, { raw: true });
+  lathe('metal', x, z, [[0.004, yc + 0.05], [0.01, yc + 0.042], [0.006, yc + 0.034], [0.02, yc + 0.03], [0.046, yc + 0.018], [0.048, yc + 0.004], [0.022, yc - 0.012], [0.009, yc - 0.03]], 10, BR);
+  for (let i = 0; i < 11; i++) { const a = i / 11 * TAU; bead(x + Math.cos(a) * 0.052, yc + 0.014, z + Math.sin(a) * 0.052, 0.0135, 0.014, 1.1); }
+  for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * TAU; bead(x + Math.cos(a) * 0.043, yc - 0.016, z + Math.sin(a) * 0.043, 0.0105, 0.011, 1.0); }
+  { const pts = [], rad = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([x, lerp(yc - 0.03, y0 + 0.008, t), z]); rad.push(0.0075 + 0.003 * Math.abs(Math.sin(t * PI * 4))); } tube('metal', pts, rad, 6, [0.72, 0.54, 0.24], { raw: true }); }
+  { const ring = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * TAU; ring.push([x + Math.cos(a) * R, y0, z + Math.sin(a) * R]); } tube('metal', ring, ring.map(() => 0.005), 4, BR, { raw: true }); }
+  for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.4; tube('metal', [[x, y0 + 0.01, z], [x + Math.cos(a) * R, y0, z + Math.sin(a) * R]], [0.0028, 0.0028], 3, BR, { raw: true }); }
+  for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; bead(x + Math.cos(a) * (R + 0.003), y0 + 0.012, z + Math.sin(a) * (R + 0.003), 0.0135, 0.0125, 1.15); }
+  const tiers = [[1.0, 0.0, 4, 30], [0.8, 0.055, 4, 24], [0.6, 0.105, 3, 19], [0.41, 0.15, 3, 13], [0.23, 0.19, 2, 8]];
+  for (const [kr, dy, n, m] of tiers) { const r = R * kr - 0.006, yt = y0 - 0.012 - dy;
+    for (let i = 0; i < m; i++) { const a = (i + (n % 2) * 0.5) / m * TAU + kr; for (let j = 0; j < n; j++) { const sz = lerp(0.0125, 0.0095, dy / 0.19) * (1 - j * 0.06); bead(x + Math.cos(a) * r, yt - j * 0.019 * (1 - dy), z + Math.sin(a) * r, sz, sz * 1.05, 0.95 - j * 0.04); } } }
+  for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; bead(x + Math.cos(a) * 0.012, y0 - H + 0.018, z + Math.sin(a) * 0.012, 0.009, 0.0095, 1.0); }
+  bead(x, y0 - H + 0.002, z, 0.011, 0.012, 1.05); drop(x, y0 - H - 0.022, z, 0.011, 0.55);
+  glow(x, y0 - 0.09, z, 0.2, [0.15, 0.115, 0.07]); glow(x, y0 - 0.08, z, 0.07, [0.36, 0.3, 0.19]); lamp(x, y0 - 0.08, z, [0.86, 0.68, 0.42], 1.05);
 }
 function dollWin46(F) {
   const X0 = DRX0, T = 0.05, z0 = WZ0, z1 = WZ1, zm = (z0 + z1) / 2, y0 = F + WY0, y1 = F + WY1, yP = F + 1.33, HW = [0.7, 0.64, 0.58];
@@ -9329,7 +9340,7 @@ function s46(F, CE) {
   let ks = seed; const sp = SP; SP = SPC.studio;
   mix19(46101); { const R = rocker46(8.2, 3.95, -0.2, F + 0.007); const c = R.L(0, 0, -0.035); goldBear46(c[0], R.seatY, c[2], -0.2, 1.0); }
   mix19(46111); rugBears46(F);
-  mix19(46121); bobbinStand46(7.5, 4.36, F);
+  mix19(46121); bobbinStand46(7.29, 3.948, F);
   mix19(46131); box('dwood', 6.75, F, 7.808, 9.73, 0.31, 7.821, [0.42, 0.33, 0.26], 0.6, { noB: true }); box('dwood', 6.75, 0.3, 7.808, 9.73, 0.312, 7.905, [0.46, 0.36, 0.28], 0.6, { noB: true });
   mix19(46141); brocadeStool46(8.76, 7.15, F);
   mix19(46151); { const s = pianoAt(0.05, -0.42); needleStool46(s[0], s[1], F + PIANO.fy); }
@@ -9915,7 +9926,7 @@ function buildStudio() {
   DRY = true; sewing(9.32, 3.88, F, 0);
   ladderShelf(7.86, 4.0, F, 0.3, 2.05); DRY = false;
   DRY = true; { const x = 7.5, z = 4.36; box('frost', x - 0.1, F, z - 0.1, x + 0.1, F + 0.32, z + 0.1, [1.2, 1.08, 0.9], 1, { pass: 'u', cell: 1 }); glow(x, 0.22, z, 0.6, [0.3, 0.25, 0.18]); lamp(x, 0.3, z, [0.8, 0.7, 0.55], 1.3); post(x, z, 0.12); } DRY = false;
-  { const x = 6.95, z = 4.02; box('frost', x - 0.11, F, z - 0.11, x + 0.11, F + 0.36, z + 0.11, [1.25, 1.12, 0.92], 1, { pass: 'u', cell: 1 }); const pts = [[x - 0.12, F + 0.37, z - 0.12], [x + 0.12, F + 0.37, z - 0.12], [x + 0.12, F + 0.37, z + 0.12], [x - 0.12, F + 0.37, z + 0.12], [x - 0.12, F + 0.37, z - 0.12]]; tube('white', pts, pts.map(() => 0.012), 4, [0.2, 0.17, 0.12], { raw: true }); glow(x, 0.25, z, 0.7, [0.32, 0.27, 0.2]); lamp(x, 0.35, z, [0.85, 0.75, 0.6], 1.6); post(x, z, 0.14); }
+  DRY = true; { const x = 6.95, z = 4.02; box('frost', x - 0.11, F, z - 0.11, x + 0.11, F + 0.36, z + 0.11, [1.25, 1.12, 0.92], 1, { pass: 'u', cell: 1 }); const pts = [[x - 0.12, F + 0.37, z - 0.12], [x + 0.12, F + 0.37, z - 0.12], [x + 0.12, F + 0.37, z + 0.12], [x - 0.12, F + 0.37, z + 0.12], [x - 0.12, F + 0.37, z - 0.12]]; tube('white', pts, pts.map(() => 0.012), 4, [0.2, 0.17, 0.12], { raw: true }); glow(x, 0.25, z, 0.7, [0.32, 0.27, 0.2]); lamp(x, 0.35, z, [0.85, 0.75, 0.6], 1.6); post(x, z, 0.14); } DRY = false;
   DRY = true; drumTable(7.05, 1.78, F, 0.26); DRY = false;
   DRY = true; { const x = 8.66, z = 4.98, yaw = 1.2; cbox('stripe', x, z, F + 0.38, F + 0.46, 0.46, 0.44, 0.03, yaw, [1.1, 1.0, 0.95]); const b = rot2(0, -0.2, yaw); cbox('stripe', x + b[0], z + b[1], F + 0.46, F + 0.98, 0.44, 0.06, 0.02, yaw, [1.05, 0.95, 0.9]); for (const [a, c] of [[-0.19, -0.18], [0.19, -0.18], [0.19, 0.18], [-0.19, 0.18]]) { const r = rot2(a, c, yaw); tube('dwood', [[x + r[0], F, z + r[1]], [x + r[0], F + 0.38, z + r[1]]], [0.018, 0.018], 4, DW); } post(x, z, 0.26); }
   DRY = false;
