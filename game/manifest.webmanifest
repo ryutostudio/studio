@@ -1,6 +1,6 @@
 {
-  "name": "Studio記憶",
-  "short_name": "Studio記憶",
+  "name": "Studio Game",
+  "short_name": "Studio Game",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
