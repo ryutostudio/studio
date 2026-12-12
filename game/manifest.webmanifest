@@ -1,6 +1,6 @@
 {
-  "name": "Ryuto Studio",
-  "short_name": "Ryuto Studio",
+  "name": "Studio記憶",
+  "short_name": "Studio記憶",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
