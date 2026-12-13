@@ -11092,8 +11092,7 @@ async function start() {
     else if (fadePhase === 2) { fadeT -= dt / 0.32; if (fadeT <= 0) { fadeT = 0; fadePhase = 0; } }
     fadeEl.style.opacity = fadeT.toFixed(3);
     if (fadePhase !== 2 || fadeT < 0.98) {
-      if (eye !== 'god' && !camLock) { const L2 = chars[leader]; if (fpYaw === null) fpYaw = L2.yaw; if (eye === 'cat' && L2.spd > 0.05) {
-        let d = L2.yaw - fpYaw; while (d > PI) d -= TAU; while (d < -PI) d += TAU; fpYaw += d * Math.min(1, dt * 5); } }
+      if (eye !== 'god' && !camLock) { const L2 = chars[leader]; if (fpYaw === null) fpYaw = L2.yaw; }
       const g = goalNow(), fp = !!g.fp, k = fp ? 1 - Math.exp(-dt * 22) : 1 - Math.exp(-dt * 3.6), kt = fp ? 1 - Math.exp(-dt * 22) : 1 - Math.exp(-dt * 6);
       for (let i = 0; i < 3; i++) { cam.p[i] = lerp(cam.p[i], g.p[i], k); cam.t[i] = lerp(cam.t[i], g.t[i], kt); }
       cam.fov = lerp(cam.fov, g.fov, kt);
